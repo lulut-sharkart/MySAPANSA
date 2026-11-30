@@ -328,7 +328,7 @@ guru:[L('dash','Dashboard'),
  L('keu','Keuangan Kelas'),L('kartu','Cetak Kartu'),L('surat','Surat'),
  L('game','Permainan Edukasi'),L('pengumuman','Pengumuman'),G('Alat',[L('kalkulator','Kalkulator'),L('kalender','Kalender'),L('gamelaunch','Game Launcher'),L('cuaca','Cuaca'),L('media','Pemutar Media'),L('downloader','Downloader'),L('kupon','Kupon')]),CVMENU,G('Pengaturan',[L('umum','Pengaturan Umum'),L('tampilan','Tampilan')]),TENTANG],
 admin:[L('dash','Dashboard'),
- G('Master Database',[L('users','Manajemen Pengguna'),L('m_siswa','Master Siswa'),L('m_guru','Master Guru'),L('mapel','Master Mata Pelajaran'),L('cpatp','Master CP & ATP'),L('cpatpsync','Sinkron CP & ATP'),L('ekskul','Master Ekstrakurikuler'),L('prestasi','Master Prestasi'),L('game','Master Permainan'),L('dokumen','Master Dokumen'),L('db','DataBase IE')]),
+ G('Master Database',[L('users','Manajemen Pengguna'),L('m_siswa','Master Siswa'),L('m_guru','Master Guru'),L('mapel','Master Mata Pelajaran'),L('cpatp','Master CP & ATP'),L('ekskul','Master Ekstrakurikuler'),L('prestasi','Master Prestasi'),L('game','Master Permainan'),L('dokumen','Master Dokumen'),L('db','DataBase IE')]),
  G('Administrasi',[L('tugas','Tugas'),L('nilai','Penilaian'),L('khs','Kartu Hasil Studi')]),
  G('Absensi',[L('absen','Absensi Siswa'),L('absenguru','Absensi Guru'),L('rekab','Rekap Absensi')]),
  G('Agenda',[L('jurnal','Jurnal Kelas'),L('jadwal','Jadwal')]),L('kaih','7KAIH'),
@@ -482,9 +482,9 @@ function nav(){
  $('#side').onclick=e=>{const a=e.target.closest('a');if(a){e.preventDefault();go(a.dataset.id);side.classList.remove('open')}};}
 function title(id,a=M[me.r]){for(const i of a){if(i.id==id)return i.t;if(i.c){const t=title(id,i.c);if(t)return t}}}
 function cleanDB(){try{if(!DB||typeof DB!='object')return;hapusContoh(DB);if(Array.isArray(DB.users))DB.users=DB.users.filter(x=>x&&typeof x=='object');if(DB.data&&typeof DB.data=='object')Object.keys(DB.data).forEach(k=>{const v=DB.data[k];if(Array.isArray(v)&&v.some(x=>x==null||typeof x!='object'))DB.data[k]=v.filter(x=>x&&typeof x=='object')})}catch(e){console.error('cleanDB',e)}}
-function go(id){cleanDB();try{kopStop()}catch(e){}try{cvStop()}catch(e){}if(aclBlock(id)){alert('Akun Anda tidak memiliki akses ke menu ini.');id='dash'}cur=id;logA('Akses Menu',title(id)||id,'Membuka halaman '+(title(id)||id));document.querySelectorAll('#side a').forEach(a=>a.classList.toggle('on',a.dataset.id==id));
+function go(id){cleanDB();try{kopStop()}catch(e){}try{cvStop()}catch(e){}if(aclBlock(id)){alert('Akun Anda tidak memiliki akses ke menu ini.');id='dash'}if(id=='cpatp'&&cur!='cpatp')CPT='data';cur=id;logA('Akses Menu',title(id)||id,'Membuka halaman '+(title(id)||id));document.querySelectorAll('#side a').forEach(a=>a.classList.toggle('on',a.dataset.id==id));
  const t=title(id)||'';$('#ttl').textContent=t;const v=$('#view');
- const P={...CVP,kalkulator:kalkulatorP,kalender:kalenderP,gamelaunch:gameLaunchP,cuaca:cuacaP,media:mediaP,downloader:downloaderP,kupon:kuponP,koperasi:koperasiP,koptagih:koptagihP,pesertaekskul:pesertaP,dash,profilsaya:profilP,profilguru:pgP,sapansa:sapP,sekolah:skP,users,db:dbp,server,tampilan:setp,nilai:nilaiP,jadwal:jadwalP,ping,khs,rekab:rekap,m_siswa:v=>masterP(v,'siswa'),m_guru:v=>masterP(v,'guru'),ljk:ljkP,kartu:kartuP,dokumen:dokP,mapel:v=>me.r=='siswa'?mapelS(v):mcrud(v,MC.mapel),cpatp:v=>mcrud(v,MC.cpatp),cpatpsync:cpatpSyncP,ekskul:v=>mcrud(v,MC.ekskul),prestasi:v=>mcrud(v,MC.prestasi),game:gameP,umum:umumP,urutmenu:urutP,keu:v=>keuP(v,'Semua'),kas:v=>keuP(v,'Kas'),infaq:v=>keuP(v,'Infaq'),adiwiyata:v=>keuP(v,'Adiwiyata')};syncKep();P[id]?P[id](v):INFO[id]?infoP(v,id):table(v,id,t);aclApply(v)}
+ const P={...CVP,kalkulator:kalkulatorP,kalender:kalenderP,gamelaunch:gameLaunchP,cuaca:cuacaP,media:mediaP,downloader:downloaderP,kupon:kuponP,koperasi:koperasiP,koptagih:koptagihP,pesertaekskul:pesertaP,dash,profilsaya:profilP,profilguru:pgP,sapansa:sapP,sekolah:skP,users,db:dbp,server,tampilan:setp,nilai:nilaiP,jadwal:jadwalP,ping,khs,rekab:rekap,m_siswa:v=>masterP(v,'siswa'),m_guru:v=>masterP(v,'guru'),ljk:ljkP,kartu:kartuP,dokumen:dokP,mapel:v=>me.r=='siswa'?mapelS(v):mcrud(v,MC.mapel),cpatp:cpatpRoute,cpatpsync:v=>{CPT='sync';go('cpatp')},ekskul:v=>mcrud(v,MC.ekskul),prestasi:v=>mcrud(v,MC.prestasi),game:gameP,umum:umumP,urutmenu:urutP,keu:v=>keuP(v,'Semua'),kas:v=>keuP(v,'Kas'),infaq:v=>keuP(v,'Infaq'),adiwiyata:v=>keuP(v,'Adiwiyata')};syncKep();P[id]?P[id](v):INFO[id]?infoP(v,id):table(v,id,t);aclApply(v)}
 
 function dashS(v){
  const n=k=>(DB.data[k]||[]).length,ks=Object.keys(DB.data),mx=Math.max(1,...ks.map(n));
@@ -1612,7 +1612,7 @@ function mapelRekap(){const rows=(DB.data.mapel||[]).filter(r=>r&&String(r.Mapel
  const trs=kls.map(k=>{const u=uniq(rows.filter(r=>kfOk(r.Kelas,k)));return `<tr><td>${esc(k)}</td><td>${sis.filter(x=>KN(x.k)==KN(k)).length}</td><td><b>${u.length}</b></td><td>${esc(u.join(', '))}</td></tr>`}).join(''),bad=[...new Set(rows.map(r=>String(r.Kelas||'').trim()).filter(x=>x&&!isAllK(x)&&!kls.some(k=>kfOk(x,k))))];
  return `<div class="pnl tw"><b>📊 Jumlah Mata Pelajaran per Kelas</b><table><tr><th>Kelas</th><th>Siswa</th><th>Jumlah Mapel</th><th>Daftar Mata Pelajaran</th></tr>${trs}</table><small>Dihitung dari kolom Kelas Target: Semua/kosong = semua kelas; "4" = kelas 4 (juga 4A, 4B); "3-6" = kelas 3 sampai 6; "Fase A/B/C" didukung. Mapel sama untuk beberapa agama dihitung sekali. Total ${uniq(rows).length} mata pelajaran terdaftar.${bad.length?' ⚠️ Kelas tidak cocok dengan kelas siswa mana pun: '+bad.map(esc).join(', ')+'.':''}</small></div>`}
 function mcrud(v,c){const P='mc',rows=DB.data[c.id]=DB.data[c.id]||[],sp=c.spec(),z=i=>$('#'+i);let ed=null,q='',kf='';
- v.innerHTML=`<div class="np row"><div style="flex:1"><h2 style="margin:0">${c.title}</h2></div>${exportBtns(c.id,1)}</div><div class="pnl np"><b>${c.icon} ${c.form}</b>${c.desc?`<p><small>${c.desc}</small></p>`:''}${c.top||''}${fh(P,sp)}<div class="row"><button id="mcs" type="button">💾 ${c.save}</button><button class="g" id="mcr" type="button">Reset</button></div></div>
+ v.innerHTML=`<div class="np row"><div style="flex:1"><h2 style="margin:0">${c.title}</h2></div>${exportBtns(c.id,1)}</div>${c.tabs?c.tabs():''}<div class="pnl np"><b>${c.icon} ${c.form}</b>${c.desc?`<p><small>${c.desc}</small></p>`:''}${c.top||''}${fh(P,sp)}<div class="row"><button id="mcs" type="button">💾 ${c.save}</button><button class="g" id="mcr" type="button">Reset</button></div></div>
  <div class="pnl np"><div class="row"><input id="mcq" placeholder="🔍 Cari...">${c.kf?`<select id="mck"><option value="">Semua kelas</option>${opt(KL2())}</select>`:''}</div><small id="mcn"></small> ${bkBar}</div>
  <div class="pnl tw"><table><tr>${bkTh}${c.cols.map(x=>`<th>${x}</th>`).join('')}<th class="np"></th></tr><tbody id="mct"></tbody></table></div>`;
  fset(P,sp,c.defs||{});
@@ -1627,11 +1627,12 @@ const gcards=()=>`<div class="pnl"><b>🎮 Permainan Edukasi</b><div class="grid
 const MC={
  mapel:{id:'mapel',title:'Master Mata Pelajaran',icon:'📝',form:'Form Input / Edit Master Mata Pelajaran',desc:'Isi data mapel baru atau edit data yang sudah ada.',save:'Simpan Mapel',kf:1,req:['Mapel'],top:'<div class="row"><button class="g" id="mps1" type="button">📚 Isi / Sesuaikan Mapel Standar SD per Kelas</button></div>',init:(z,v)=>{z('mps1').onclick=()=>{if(!confirm('Tambahkan mapel standar SD (IPAS & Bahasa Inggris kelas 3-6, lainnya kelas 1-6) dan sesuaikan Kelas Target mapel yang masih "Semua"? Data lain tidak dihapus dan dapat diedit setelahnya.'))return;const R=DB.data.mapel=DB.data.mapel||[],same=(a,b)=>KN(a)==KN(b)||(/^pendidikanagama/.test(KN(a))&&/^pendidikanagama/.test(KN(b)));let ad=0,up=0;KSTD.forEach(([n,k])=>{const e=R.filter(r=>same(r.Mapel,n));if(!e.length){R.push({Kode:nextKode(),Mapel:n,Kurikulum:'Kurikulum Merdeka',Kelas:k,Agama:''});ad++}else e.forEach(r=>{if(isAllK(r.Kelas)&&k!='1-6'){r.Kelas=k;up++}else if(isAllK(r.Kelas)){r.Kelas=k;up++}})});save();mcrud(v,MC.mapel);alert(ad+' mapel ditambahkan, '+up+' mapel disesuaikan kelasnya.')}},cols:['Mapel','Kurikulum','Kelas','Agama'],defs:{Kurikulum:'Kurikulum Merdeka',Kelas:'Semua'},
   spec:()=>[[['Mapel','Nama Mapel (mis. Pendidikan Agama Islam / Matematika)','text',0,2],['Kurikulum','Kurikulum','text'],['Kelas','Kelas Target (Semua = berlaku untuk semua kelas)','select',['Semua',...new Set(KL2().concat((DB.data.mapel||[]).map(r=>String(r.Kelas||'').trim()).filter(x=>x&&!/^semua/i.test(x))))]],['Agama','Khusus Agama (kosong = Umum / semua agama)','select',AG]]],pre:o=>({...o,Kode:o.Kode||nextKode()}),tail:mapelRekap},
- cpatp:{id:'cpatp',title:'Master CP & ATP',icon:'🎯',form:'Kelola Master CP & ATP',desc:'Daftar CP/ATP ini muncul sebagai pilihan cepat di form Modul Pertemuan dan Jurnal. Khusus Super Admin.',save:'Simpan',req:['CP'],cols:['Keterangan','Kelas','Fase','CP','ATP'],defs:{Kelas:'Semua'},
-  top:`<div class="row"><button class="g" id="cm1" type="button">✍️ Manual</button><button class="g" id="cm2" type="button">🪄 AI</button><button class="g" id="cpsy" type="button">🔄 Sinkron CP &amp; ATP</button></div><div id="cai" hidden class="pnl"><div class="row"><input id="cait" placeholder="Mapel & topik, mis. Matematika pecahan kelas 4"><button id="caig" type="button">🪄 Buat dengan AI</button></div></div>`,
+ cpatp:{id:'cpatp',title:'Master CP & ATP',icon:'🎯',form:'Kelola Master CP & ATP',desc:'Daftar CP/ATP ini muncul sebagai pilihan cepat di form Modul Pertemuan dan Jurnal. Gunakan tab Sinkron CP &amp; ATP untuk mengimpor dari berbagai format. Khusus Super Admin.',save:'Simpan',req:['CP'],cols:['Keterangan','Kelas','Fase','CP','ATP'],defs:{Kelas:'Semua'},
+  top:`<div class="row"><button class="g" id="cm1" type="button">✍️ Manual</button><button class="g" id="cm2" type="button">🪄 AI</button></div><div id="cai" hidden class="pnl"><div class="row"><input id="cait" placeholder="Mapel & topik, mis. Matematika pecahan kelas 4"><button id="caig" type="button">🪄 Buat dengan AI</button></div></div>`,
   spec:()=>[[['CP','Capaian Pembelajaran (CP)','textarea',3,2],['ATP','Alur Tujuan Pembelajaran (ATP)','textarea',3,2],['Kelas','Kelas','text'],['Fase','Fase','select',['Fase A','Fase B','Fase C','Fase D','Fase E','Fase F']]],[['Keterangan','Keterangan (Mapel / Catatan), mis. Pendidikan Agama Islam','text',0,3]]],
   pre:o=>({...o,Mapel:o.Keterangan}),
-  init:z=>{z('cpsy').onclick=()=>go('cpatpsync');z('cm1').onclick=()=>{z('cai').hidden=true};z('cm2').onclick=()=>{z('cai').hidden=false};z('caig').onclick=async()=>{const t=z('cait').value.trim();if(!t)return alert('Isi mapel dan topik.');z('caig').disabled=true;let o=null,note='';try{o=await aiJ('Susun Capaian Pembelajaran (CP) dan Alur Tujuan Pembelajaran (ATP) Kurikulum Merdeka SD untuk: '+t+'. Balas HANYA JSON {"cp":"...","atp":"...","mapel":"..."}')}catch(e){note='AI gagal ('+e.message+'). Memakai templat bawaan.'}
+  tabs:()=>cpTabs(),
+  init:(z,v)=>{cpTabBind(v);z('cm1').onclick=()=>{z('cai').hidden=true};z('cm2').onclick=()=>{z('cai').hidden=false};z('caig').onclick=async()=>{const t=z('cait').value.trim();if(!t)return alert('Isi mapel dan topik.');z('caig').disabled=true;let o=null,note='';try{o=await aiJ('Susun Capaian Pembelajaran (CP) dan Alur Tujuan Pembelajaran (ATP) Kurikulum Merdeka SD untuk: '+t+'. Balas HANYA JSON {"cp":"...","atp":"...","mapel":"..."}')}catch(e){note='AI gagal ('+e.message+'). Memakai templat bawaan.'}
    if(!o)o={cp:'Peserta didik mampu memahami dan menerapkan '+t+'.',atp:'1. Mengenal konsep\n2. Menerapkan\n3. Merefleksikan',mapel:t};z('mcCP').value=S(pick(o,'cp'));z('mcATP').value=S(pick(o,'atp'));if(!z('mcKeterangan').value)z('mcKeterangan').value=S(pick(o,'mapel'));z('caig').disabled=false;if(note)alert(note)}}},
  ekskul:{id:'ekskul',title:'Master Ekstrakurikuler',icon:'🏅',form:'Form Input / Edit Master Ekstrakurikuler',desc:'Daftar ini muncul pada Form Data Siswa dan Form Penilaian Ekstrakurikuler.',save:'Simpan',req:['Ekstrakurikuler'],cols:['Ekstrakurikuler','Pembina','Jadwal','Pelatih'],
   spec:()=>[[['Ekstrakurikuler','Nama Ekstrakurikuler (mis. Pramuka)','text',0,2],['Pembina','Pembina (pilih dari guru terdaftar, bisa lebih dari 1)','multi',GRL().map(glab),3],['Jadwal','Jadwal (opsional)','text',0,2],['Pelatih','Nama Pelatih (opsional)','text',0,2]]],
@@ -2181,7 +2182,7 @@ function cloudP(el){el.innerHTML=`<b>☁️ Penyimpanan Cloud (Supabase)</b> <sm
  <div class="row"><label style="flex:2 1 240px">Project URL<input id="cu" placeholder="https://xxxx.supabase.co" value="${esc(CL.url||'')}"></label><label style="flex:3 1 260px">Anon public key<input id="ck" type="password" value="${esc(CL.key||'')}"></label><label><span><input type="checkbox" id="co2" ${CL.on?'checked':''} style="width:auto"> Aktifkan sinkron</span></label></div>
  <div class="row"><button id="csy" type="button">🔄 Sinkronisasi Manual</button><button class="g" id="cs" type="button">Simpan & Uji</button><button class="g" id="cup" type="button">⬆ Unggah sekarang</button><button class="g" id="cdn" type="button">⬇ Ambil dari cloud</button><button class="g" id="cin2" type="button">📊 Cek Penyimpanan</button><small id="cst">${esc(CL.st||'')}</small></div><div id="cin"></div>
  <details><summary>Langkah setup (sekali saja)</summary><small>Di Supabase buka SQL Editor, tempel, lalu Run (aman diulang). Kunci Project URL &amp; anon key yang sama dipakai di semua perangkat:</small><pre style="white-space:pre-wrap;font-size:12px">-- =====================================================================
--- MySAPANSA - setup Supabase (v6) agar SEMUA data tersinkron di SEMUA perangkat
+-- MySAPANSA - setup Supabase (v7) agar SEMUA data tersinkron di SEMUA perangkat
 -- (HP, tablet, laptop/PC, browser apa pun, memakai satu Project URL + anon key)
 --
 -- Cara pakai: Supabase &gt; SQL Editor &gt; New query &gt; tempel semua &gt; Run.
@@ -2199,6 +2200,8 @@ function cloudP(el){el.innerHTML=`<b>☁️ Penyimpanan Cloud (Supabase)</b> <sm
 -- disimpan serupa pada baris kv id = mysapansa_calc. Daftar tautan YouTube
 -- Pemutar Media disimpan pada baris kv id = mysapansa_media. Template Kupon (pengaturan + gambar template)
 -- disimpan pada baris kv id = mysapansa_kupon. Tidak ada tabel/kolom baru.
+-- Master CP &amp; ATP (data, alamat sumber, pemetaan kolom) ikut dokumen mysapansa_db, tidak perlu id baru.
+-- v7 menambah fungsi opsional public.cpatp_rapikan_duplikat() (bagian 7c) untuk merapikan duplikat CP &amp; ATP di cloud.
 -- =====================================================================
 
 -- 1. Tabel penyimpanan utama
@@ -2372,6 +2375,58 @@ insert into public.kv (id, data)
 values ('mysapansa_cv', '{"h": []}'::jsonb), ('mysapansa_calc', '{"h": []}'::jsonb), ('mysapansa_media', '{"h": []}'::jsonb), ('mysapansa_kupon', '{"h": []}'::jsonb)
 on conflict (id) do nothing;
 
+-- 7c. (Opsional) Fungsi pembersih duplikat Master CP &amp; ATP di cloud.
+--    Menyimpan satu baris per (Mapel + Kelas + CP) dengan ATP paling panjang,
+--    urutan baris lain tidak berubah. Cadangan penuh disimpan dulu ke kv_riwayat.
+--    Mengembalikan jumlah baris yang dihapus (0 = tidak ada yang berubah).
+create or replace function public.cpatp_rapikan_duplikat()
+returns integer
+language plpgsql
+as $fn$
+declare
+  d       jsonb;
+  hasil   jsonb;
+  sebelum integer;
+  sesudah integer;
+begin
+  select data into d from public.kv where id = 'mysapansa_db' for update;
+  if d is null or coalesce(jsonb_typeof(d-&gt;'data'-&gt;'cpatp'), '') &lt;&gt; 'array' then
+    return 0;
+  end if;
+
+  sebelum := jsonb_array_length(d-&gt;'data'-&gt;'cpatp');
+
+  with src as (
+    select e, i,
+           lower(btrim(coalesce(nullif(e-&gt;&gt;'Mapel', ''), e-&gt;&gt;'Keterangan', ''))) as k1,
+           lower(btrim(coalesce(e-&gt;&gt;'Kelas', '')))                               as k2,
+           lower(regexp_replace(btrim(coalesce(e-&gt;&gt;'CP', '')), '[[:space:]]+', ' ', 'g')) as k3
+    from jsonb_array_elements(d-&gt;'data'-&gt;'cpatp') with ordinality as t(e, i)
+  ), uniq as (
+    select distinct on (k1, k2, k3) e, i
+    from src
+    order by k1, k2, k3, length(coalesce(e-&gt;&gt;'ATP', '')) desc, i desc
+  )
+  select coalesce(jsonb_agg(e order by i), '[]'::jsonb) into hasil from uniq;
+
+  sesudah := jsonb_array_length(hasil);
+
+  if sesudah &lt; sebelum then
+    insert into public.kv_riwayat (id, data) values ('mysapansa_db', d);
+    update public.kv
+       set data = jsonb_set(d, '{data,cpatp}', hasil)
+     where id = 'mysapansa_db';
+  end if;
+
+  return sebelum - sesudah;
+end;
+$fn$;
+
+-- Hanya boleh dipanggil dari SQL Editor / pemilik database, bukan lewat API anon.
+revoke all on function public.cpatp_rapikan_duplikat() from public, anon, authenticated;
+
+-- Pakai bila pemeriksaan F menampilkan duplikat (jalankan terpisah): select public.cpatp_rapikan_duplikat();
+
 -- 8. Muat ulang skema API agar perubahan langsung berlaku
 notify pgrst, 'reload schema';
 
@@ -2404,6 +2459,16 @@ order by id;
 -- C. Daftar cadangan otomatis
 select no, id, dibuat, pg_size_pretty(pg_column_size(data)::bigint) as ukuran
 from public.kv_riwayat order by no desc;
+
+-- F. Duplikat Master CP &amp; ATP di cloud (kosong = tidak ada)
+select lower(btrim(coalesce(nullif(e-&gt;&gt;'Mapel', ''), e-&gt;&gt;'Keterangan', ''))) as mapel,
+       lower(btrim(coalesce(e-&gt;&gt;'Kelas', ''))) as kelas,
+       left(lower(regexp_replace(btrim(coalesce(e-&gt;&gt;'CP', '')), '[[:space:]]+', ' ', 'g')), 80) as cp,
+       count(*) as jumlah
+from public.kv, jsonb_array_elements(coalesce(data-&gt;'data'-&gt;'cpatp', '[]'::jsonb)) as t(e)
+where id = 'mysapansa_db'
+group by 1, 2, 3
+having count(*) &gt; 1;
 
 -- D. PEMULIHAN (hanya bila data rusak): ganti 12 dengan nomor cadangan dari langkah C,
 --    lalu hilangkan tanda -- di depan baris update. Setelah itu klik "Ambil dari cloud" di aplikasi.
@@ -3909,89 +3974,247 @@ function kuponP(v){v.onclick=v.onchange=v.oninput=v.onkeydown=null;
  ui();
  (async()=>{const c=await kpCloudGet();if(c&&c.length){const m=new Map();[...tpl,...c].forEach(t=>{if(t&&t.n&&!m.has(t.n.toLowerCase()))m.set(t.n.toLowerCase(),t)});tpl=[...m.values()].sort((a,b)=>b.t-a.t).slice(0,8);kpTplSet(tpl);if(tpl.length!=c.length)kpCloudPut(tpl);tplDraw()}})()}
 
-/* ============================ Sinkron CP & ATP (Master CP & ATP) ============================ */
-const CPS_K='mysapansa_cpsync',CPS_SITE='https://guru.kemendikdasmen.go.id/kurikulum/referensi-penerapan/capaian-pembelajaran/inspirasi-atp/',
- CPS_SYN={mapel:/mapel|mata.?pelajaran|subject|pelajaran|program/i,kelas:/^kelas$|^class$|grade|tingkat|kelas/i,fase:/fase|phase/i,cp:/^cp$|capaian/i,atp:/^atp$|alur|tujuan|^tp$/i};
-const cpsCfg=()=>{try{return JSON.parse(localStorage.getItem(CPS_K))||{}}catch(e){return{}}},cpsSet=o=>{try{localStorage.setItem(CPS_K,JSON.stringify(o))}catch(e){}},
- cpNz=t=>String(t||'').toLowerCase().replace(/\s+/g,' ').trim();
+/* ============================ Sinkron CP & ATP (halaman/tab di dalam Master CP & ATP) ============================ */
+/* Pengaturan sumber, pemetaan kolom & status disimpan di DB.set.cpsync (bukan localStorage) sehingga ikut tersinkron ke semua perangkat. */
+const CPS_K='mysapansa_cpsync',CPS_SITE='https://guru.kemendikdasmen.go.id/kurikulum/referensi-penerapan/capaian-pembelajaran/inspirasi-atp/',CPS_T=['cp','atp','mapel','fase','kelas'];
+let CPT='data',cpsTm=null;
+const cpsCfg=()=>{const s=DB.set=DB.set||{};if(!s.cpsync||typeof s.cpsync!='object'){let o={};try{o=JSON.parse(localStorage.getItem(CPS_K))||{}}catch(e){}delete o.map;s.cpsync=o}return s.cpsync},
+ cpsSet=(o,now)=>{DB.set=DB.set||{};DB.set.cpsync=o;clearTimeout(cpsTm);if(now)save();else cpsTm=setTimeout(save,600)},
+ cpNz=t=>String(t||'').toLowerCase().replace(/\s+/g,' ').trim(),
+ cpFase=x=>{x=String(x||'').trim();if(!x)return'';const mm=/^(?:fase\s*)?([A-F])\b/i.exec(x);return mm?'Fase '+mm[1].toUpperCase():x},
+ cpHn=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+
+/* ---------- deteksi kolom: judul kolom (skor) lalu isi kolom ---------- */
+const CPS_H={
+ cp:[[/^(cp|capaian|capaian pembelajaran|learning outcomes?)$/,10],[/\bcp\b/,9],[/capaian/,8],[/learning outcome/,8]],
+ atp:[[/^(atp|alur tujuan pembelajaran|alur tujuan|tujuan pembelajaran|tp)$/,10],[/\batp\b|alur tujuan/,9],[/tujuan pembelajaran|\btp\b/,8],[/tujuan|alur|learning (objective|path)/,5]],
+ mapel:[[/^(mapel|mata pelajaran|subject|pelajaran)$/,10],[/mata pelajaran|mapel|subject|bidang studi/,8],[/pelajaran|program/,4]],
+ fase:[[/^fase$/,10],[/\bfase\b|\bphase\b/,8]],
+ kelas:[[/^(kelas|class|grade|tingkat)$/,10],[/\bkelas\b|\bclass\b|grade|tingkat/,7]]};
+function cpHScore(h,t){h=cpHn(h);let b=0;for(const[r,s]of CPS_H[t])if(r.test(h)&&s>b)b=s;
+ if(t=='cp'&&/alur|tujuan|\batp\b/.test(h))b=0;
+ if(t=='atp'&&/capaian|\bcp\b/.test(h))b=0;
+ return b}
+function cpGuess(T,saved){const head=T.head,m={},src={},used=new Set(),sam=T.rows.slice(0,200);
+ if(saved)CPS_T.forEach(t=>{if(t in saved&&(saved[t]===''||head.includes(saved[t]))){m[t]=saved[t];src[t]='tersimpan';if(saved[t])used.add(saved[t])}});
+ const cand=[];head.forEach(h=>CPS_T.forEach((t,ti)=>{if(t in m)return;const s=cpHScore(h,t);if(s>0)cand.push([s,ti,h,t])}));
+ cand.sort((a,b)=>b[0]-a[0]||a[1]-b[1]);
+ cand.forEach(([s,ti,h,t])=>{if(!(t in m)&&!used.has(h)){m[t]=h;src[t]='judul';used.add(h)}});
+ /* cadangan: tebak dari isi kolom bila judul tidak cocok / tidak ada judul */
+ const val=h=>sam.map(r=>String(r[h]==null?'':r[h]).trim()).filter(Boolean),
+  st=head.filter(h=>!used.has(h)).map(h=>{const v=val(h),n=v.length;if(!n)return null;const avg=v.reduce((a,x)=>a+x.length,0)/n;
+   return{h,avg,
+    cpm:v.filter(x=>/peserta didik|akhir fase|pada akhir|mampu/i.test(x)).length/n,
+    lst:v.filter(x=>/^\s*(\d+[.)]|[-•*])\s/.test(x)||x.includes('\n')).length/n,
+    fs:v.filter(x=>/^(fase\s*)?[A-F]$/i.test(x)).length/n,
+    kl:v.filter(x=>/^(kelas\s*)?(\d{1,2}|[IVX]{1,4})\s*[A-Z]?$|^\d{1,2}\s*[-–]\s*\d{1,2}$/i.test(x)).length/n,
+    uq:new Set(v.map(cpNz)).size/n}}).filter(Boolean);
+ const take=(t,f)=>{if(t in m)return;const c=st.filter(s=>!used.has(s.h)).map(s=>[f(s),s]).filter(([x])=>x>0).sort((a,b)=>b[0]-a[0])[0];if(c){m[t]=c[1].h;src[t]='isi';used.add(c[1].h)}};
+ take('fase',s=>s.fs>=.7?s.fs:0);take('kelas',s=>s.kl>=.7&&s.fs<.5?s.kl:0);
+ take('cp',s=>s.cpm>=.4&&s.avg>50?s.cpm*100+s.avg/100:0);
+ take('atp',s=>s.avg>20&&s.cpm<.8?s.lst*100+s.avg/100:0);
+ take('cp',s=>s.avg>60?s.avg/100:0);
+ take('mapel',s=>s.avg<50&&s.uq<.7&&s.fs<.5&&s.kl<.5?1-s.uq:0);
+ CPS_T.forEach(t=>{if(!(t in m))m[t]=''});return{map:m,src}}
+
+/* ---------- bentuk tabel seragam: {ctx, head, rows[{kolom:nilai}], sig} ---------- */
+function cpMk(ctx,rows){const head=[];rows.slice(0,200).forEach(r=>Object.keys(r).forEach(k=>{if(!head.includes(k))head.push(k)}));return{ctx:String(ctx||''),head,rows,sig:head.map(cpHn).join('|').slice(0,240)}}
+function cpToTable(M,ctx){M=M.map(r=>Array.from(r,x=>String(x==null?'':x).trim())).filter(r=>r.some(x=>x));if(!M.length)return null;
+ const w=Math.max(...M.map(r=>r.length));M.forEach(r=>{while(r.length<w)r.push('')});
+ let hi=-1,bs=0;const lim=Math.min(12,M.length);
+ for(let i=0;i<lim;i++){const ty=new Set();M[i].forEach(h=>{if(h&&h.length<80)CPS_T.forEach(t=>{if(cpHScore(h,t)>0)ty.add(t)})});if(ty.size>bs){bs=ty.size;hi=i}}
+ if(bs==0||(bs==1&&!(hi<=2&&M[hi].every(x=>x.length<60))))hi=-1;
+ const pre=hi>0?M.slice(0,hi).map(r=>r.filter((x,i,a)=>x&&a.indexOf(x)==i).join(' ')).join(' · ').trim():'',
+  hd=hi>=0?M[hi].slice():M[0].map(()=>''),seen={},
+  head=hd.map((h,i)=>{h=h||'Kolom '+(i+1);if(seen[h]){seen[h]++;h+=' ('+seen[h]+')'}else seen[h]=1;return h}),
+  rows=M.slice(hi+1).filter(r=>!(hi>=0&&r.every((x,i)=>x.toLowerCase()==(hd[i]||'').toLowerCase()))).map(r=>{const o={};head.forEach((h,i)=>o[h]=r[i]);return o});
+ return rows.length?cpMk([ctx,pre].filter(Boolean).join(' · '),rows):null}
+
+/* konteks (judul/ nama sheet) -> mapel, fase, kelas bawaan */
+function cpCtx(s){const o={mapel:'',fase:'',kelas:''};String(s||'').split(/[·|]/).forEach(p=>{p=p.replace(/[#*_`>]+/g,' ').replace(/\s+/g,' ').trim();if(!p)return;
+ p=p.replace(/\bfase\s*([A-F])\b/i,(m,a)=>{if(!o.fase)o.fase='Fase '+a.toUpperCase();return' '});
+ p=p.replace(/\bkelas\s*(\d{1,2}(?:\s*[-–]\s*\d{1,2})?|[IVX]{1,4})\b/i,(m,a)=>{if(!o.kelas)o.kelas=a.replace(/\s+/g,'');return' '});
+ p=p.replace(/\b(capaian pembelajaran|alur tujuan pembelajaran|tujuan pembelajaran|mata pelajaran|mapel|kurikulum merdeka|kurikulum|tabel|daftar|data|cp|atp|tp|sheet\s*\d*|lembar\s*\d*|untuk|tahun|ajaran|dan|serta|dengan|dari)\b/gi,' ').replace(/^[\s\-–—:,.()/]+|[\s\-–—:,.()/]+$/g,'').replace(/\s+/g,' ');
+ if(!o.mapel&&p.length>=3&&p.length<=60&&!/^[\d\s/.-]+$/.test(p))o.mapel=p});return o}
+
+/* ---------- pembaca format ---------- */
 function cpFlat(o,pre,out){out=out||{};pre=pre||'';for(const k of Object.keys(o)){const v=o[k],kk=pre+k;
  if(v==null)out[kk]='';
  else if(Array.isArray(v)){const it=v.map(x=>x&&typeof x=='object'?(x.tujuan_pembelajaran||x.tujuan||x.tp||x.deskripsi||x.nama||x.name||x.text||Object.values(x).filter(y=>typeof y=='string').join(' - ')):x).map(x=>String(x).trim()).filter(Boolean);out[kk]=it.map((x,i)=>it.length>1&&!/^\d+[.)]\s/.test(x)?(i+1)+'. '+x:x).join('\n')}
  else if(typeof v=='object')cpFlat(v,kk+'.',out);else out[kk]=String(v)}return out}
-function cpJson(j){const best=(x,d)=>{if(Array.isArray(x))return x.length&&x.every(r=>r&&typeof r=='object'&&!Array.isArray(r))?x:null;
-  if(x&&typeof x=='object'&&d<4){let b=null;for(const k of Object.keys(x)){const c=best(x[k],d+1);if(c&&(!b||c.length>b.length))b=c}return b}return null},a=best(j,0);
- if(!a)throw new Error('Struktur JSON bukan daftar baris (array objek). Kirim contoh responsnya agar pembacanya bisa disesuaikan.');return a.map(r=>cpFlat(r))}
+function cpJson(j){const out=[],gen=/^(data|items?|results?|rows?|list|records?|values?|result)$/i;
+ const walk=(x,key,d)=>{if(Array.isArray(x)){
+   if(x.length&&x.every(r=>Array.isArray(r))){const tb=cpToTable(x,key);if(tb)out.push(tb);return}
+   if(x.length&&x.every(r=>r&&typeof r=='object'&&!Array.isArray(r))){out.push(cpMk(key,x.map(r=>cpFlat(r))));return}
+   x.forEach(y=>{if(y&&typeof y=='object')walk(y,key,d+1)});return}
+  if(x&&typeof x=='object'&&d<5)Object.keys(x).forEach(k=>walk(x[k],gen.test(k)||/^\d+$/.test(k)?key:k,d+1))};
+ walk(j,'',0);if(!out.length)throw new Error('Struktur JSON bukan daftar baris (array objek / array larik).');return out}
+/* CSV/TSV dengan sel bertanda kutip yang boleh berisi baris baru (seperti salinan dari Excel/Google Sheets) */
+function cpDsv(t,dl){const rows=[];let r=[],c='',q=false;
+ for(let i=0;i<t.length;i++){const ch=t[i];
+  if(q){if(ch=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=ch}
+  else if(ch=='"'&&c.trim()==='')q=true,c='';
+  else if(ch==dl){r.push(c.trim());c=''}
+  else if(ch=='\n'){r.push(c.trim());rows.push(r);r=[];c=''}
+  else if(ch!='\r')c+=ch}
+ r.push(c.trim());rows.push(r);return rows.filter(x=>x.some(y=>y))}
+function cpDelimited(t){const cands=[];if(t.includes('\t'))cands.push('\t');cands.push(',',';','|');let best=null,bs=-1;
+ for(const d of cands){const M=cpDsv(t,d);if(M.length<2)continue;const cnt={};M.forEach(r=>cnt[r.length]=(cnt[r.length]||0)+1);
+  const mw=+Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0],fr=cnt[mw]/M.length;if(mw<2||fr<.6)continue;const sc=fr*100+mw+(d=='\t'?50:0);if(sc>bs){bs=sc;best=M}}
+ if(!best)throw new Error('Kolom tabel tidak terdeteksi. Pisahkan kolom dengan tab, koma, titik koma, atau tanda |, dan sertakan minimal dua baris (judul kolom + data).');
+ const tb=cpToTable(best,'');if(!tb)throw new Error('Tidak ada baris data.');return[tb]}
+function cpMd(t){const T=[];let blk=[],ctx='',last='';
+ const flush=()=>{if(blk.length){const M=blk.filter(r=>!r.sep).map(r=>r.c);if(M.length>=2){const tb=cpToTable(M,ctx);if(tb)T.push(tb)}blk=[]}};
+ t.split('\n').forEach(l=>{const s=l.trim();
+  if(s[0]=='|'&&(s.match(/\|/g)||[]).length>=2){if(!blk.length)ctx=last;const inner=s.replace(/^\|/,'').replace(/\|$/,''),sep=/^[\s:|-]+$/.test(inner)&&/-/.test(inner);blk.push({sep,c:sep?[]:inner.split('|').map(x=>x.replace(/<br\s*\/?>/gi,'\n').trim())})}
+  else{flush();if(s)last=s.replace(/^#+\s*/,'')}});flush();return T.length?T:null}
+/* teks berlabel: "Mata Pelajaran: ...", "Fase: ...", "Capaian Pembelajaran: ...", "Alur Tujuan Pembelajaran: ..." */
+function cpLabeled(t){const LB=/^[\s\-*•>#]*\**\s*(mata\s*pelajaran|mapel|fase|kelas|capaian\s*pembelajaran|cp|alur\s*tujuan\s*pembelajaran|atp|tujuan\s*pembelajaran|tp)\b[^:：\n]{0,30}[:：]\s*\**\s*(.*)$/i,L=t.split('\n');
+ let nc=0,na=0;L.forEach(l=>{const m=LB.exec(l);if(m){if(/^(capaian|cp)/i.test(m[1]))nc++;else if(/^(alur|atp|tujuan|tp)/i.test(m[1]))na++}});if(!nc||!na)return null;
+ const st={mapel:'',fase:'',kelas:''},rows=[];let cur=null,fld='';
+ const fin=()=>{if(cur&&(cur.CP||cur.ATP))rows.push(cur);cur=null;fld=''},nw=(cp)=>({Mapel:st.mapel,Fase:st.fase,Kelas:st.kelas,CP:cp||'',ATP:''});
+ L.forEach(l=>{const m=LB.exec(l),s=l.trim();
+  if(m){const k=/^(mata|mapel)/i.test(m[1])?'mapel':/^fase/i.test(m[1])?'fase':/^kelas/i.test(m[1])?'kelas':/^(capaian|cp)/i.test(m[1])?'cp':'atp',v=m[2].replace(/\*+$/,'').trim();
+   if(k=='mapel'||k=='fase'||k=='kelas'){fin();st[k]=k=='fase'?cpFase(v):v;return}
+   if(k=='cp'){fin();cur=nw(v);fld='CP';return}
+   if(!cur)cur=nw('');cur.ATP=(cur.ATP?cur.ATP+'\n':'')+v;fld='ATP';return}
+  if(!s)return;
+  if(/^#{1,6}\s/.test(l)||/^fase\s*[A-F]\s*$/i.test(s)){fin();const h=cpCtx(s);if(h.fase)st.fase=h.fase;if(h.mapel)st.mapel=h.mapel;if(h.kelas)st.kelas=h.kelas;return}
+  if(cur&&fld)cur[fld]+=(cur[fld]?'\n':'')+s.replace(/^\*+|\*+$/g,'').trim()});
+ fin();return rows.length?[cpMk('',rows)]:null}
+/* HTML / hasil salin dari Word, Excel, halaman web: sel gabungan (rowspan/colspan), <br>, daftar bernomor */
+function cpCell(c){const M='\u0001',k=c.cloneNode(true),doc=k.ownerDocument;
+ k.querySelectorAll('br').forEach(b=>b.replaceWith(M));
+ k.querySelectorAll('ol,ul').forEach(l=>{const ol=l.tagName=='OL';let i=0;[...l.children].forEach(li=>{if(li.tagName=='LI'){i++;li.insertBefore(doc.createTextNode(M+(ol?i+'. ':'')),li.firstChild)}})});
+ k.querySelectorAll('p,div').forEach(p=>p.insertBefore(doc.createTextNode(M),p.firstChild));
+ return k.textContent.replace(/\s+/g,' ').split(M).map(x=>x.trim()).filter(Boolean).join('\n')}
+function cpPrevT(el){let n=el;for(let hop=0;n&&hop<8;hop++){let s=n.previousElementSibling;while(s){if(s.tagName=='TABLE')break;const x=(s.textContent||'').replace(/\s+/g,' ').trim();if(x.length>=3&&x.length<=160&&!s.querySelector('table'))return x;s=s.previousElementSibling}
+ n=n.parentElement;if(!n||/^(BODY|HTML)$/.test(n.tagName))break}return''}
 function cpHtml(t){const d=new DOMParser().parseFromString(t,'text/html'),out=[];
- d.querySelectorAll('table').forEach(tb=>{tb.querySelectorAll('br').forEach(b=>b.replaceWith('\n'));
-  const tr=[...tb.querySelectorAll('tr')].map(r=>[...r.children].filter(c=>/^t[hd]$/i.test(c.tagName)).map(c=>c.textContent.replace(/[ \t]+/g,' ').replace(/\s*\n\s*/g,'\n').trim()));if(tr.length<2)return;
-  const h=tr[0].map((x,i)=>x||'Kolom '+(i+1));tr.slice(1).forEach(r=>{const o={};h.forEach((k,i)=>o[k]=r[i]||'');if(Object.values(o).some(x=>x))out.push(o)})});
- if(!out.length)throw new Error('Tidak ada tabel yang bisa dibaca pada HTML tersebut (halaman yang dimuat JavaScript tidak berisi data pada HTML-nya).');return out}
-function cpCsvLine(l,dl){const o=[];let c='',q=false;for(let i=0;i<l.length;i++){const ch=l[i];if(q){if(ch=='"'){if(l[i+1]=='"'){c+='"';i++}else q=false}else c+=ch}else if(ch=='"')q=true;else if(ch==dl){o.push(c.trim());c=''}else c+=ch}o.push(c.trim());return o}
-function cpText(t){const lines=t.replace(/\r/g,'').split('\n').filter(l=>l.trim());if(lines.length<2)throw new Error('Data terlalu pendek. Sertakan baris judul kolom dan minimal satu baris data.');
- const dl=lines.some(l=>l.includes('\t'))?'\t':(()=>{const c={',':0,';':0,'|':0};lines.slice(0,5).forEach(l=>{for(const k in c)c[k]+=l.split(k).length-1});return Object.keys(c).sort((a,b)=>c[b]-c[a])[0]})(),
-  rows=lines.map(l=>dl=='\t'?l.split('\t').map(x=>x.trim()):cpCsvLine(l,dl)),hasH=rows[0].some(x=>Object.values(CPS_SYN).some(r=>r.test(x))),
-  head=hasH?rows[0].map((x,i)=>x||'Kolom '+(i+1)):rows[0].map((_,i)=>'Kolom '+(i+1));
- return rows.slice(hasH?1:0).map(r=>{const o={};head.forEach((k,i)=>o[k]=r[i]||'');return o}).filter(o=>Object.values(o).some(x=>x))}
-function cpParse(t){t=String(t||'').replace(/^\uFEFF/,'').trim();if(!t)throw new Error('Data kosong.');
+ d.querySelectorAll('table').forEach(tb=>{if(tb.querySelector('table'))return;
+  const sp=[],M=[];[...tb.querySelectorAll('tr')].filter(r=>r.closest('table')===tb).forEach(tr=>{const row=[];let ci=0;
+   const fill=()=>{while(sp[ci]&&sp[ci].n>0){row[ci]=sp[ci].v;sp[ci].n--;ci++}};
+   [...tr.children].filter(c=>/^t[hd]$/i.test(c.tagName)).forEach(c=>{fill();const v=cpCell(c),cs=Math.max(1,+c.colSpan||1),rs=Math.max(1,+c.rowSpan||1);for(let k=0;k<cs;k++){row[ci]=v;if(rs>1)sp[ci]={n:rs-1,v};ci++}});
+   fill();M.push(row)});
+  const cap=tb.querySelector('caption'),tt=cpToTable(M,cap?cap.textContent.replace(/\s+/g,' ').trim():cpPrevT(tb));if(tt)out.push(tt)});
+ if(out.length)return out;
+ d.querySelectorAll('br').forEach(b=>b.replaceWith('\n'));d.querySelectorAll('h1,h2,h3,h4,h5,h6').forEach(h=>h.insertBefore(h.ownerDocument.createTextNode('\n# '),h.firstChild));d.querySelectorAll('p,div,li,h1,h2,h3,h4,h5,h6,tr').forEach(e=>e.append('\n'));
+ const lab=cpLabeled(d.body?d.body.textContent:'');if(lab)return lab;
+ throw new Error('Tidak ada tabel yang bisa dibaca pada HTML tersebut (halaman yang dimuat JavaScript tidak berisi data pada HTML-nya).')}
+/* Excel / ODS: tiap sheet satu tabel (nama sheet jadi petunjuk mapel), sel gabungan diisi ke seluruh rentang */
+function cpXlsx(buf){if(!window.XLSX)throw new Error('Pustaka XLSX belum termuat (perlu internet). Simpan berkas sebagai CSV lalu unggah kembali.');
+ const wb=XLSX.read(buf,{type:'array'}),out=[];
+ wb.SheetNames.forEach(nm=>{const sh=wb.Sheets[nm];if(!sh||!sh['!ref'])return;const rg=XLSX.utils.decode_range(sh['!ref']),A=XLSX.utils.sheet_to_json(sh,{header:1,defval:'',raw:false,blankrows:true});
+  (sh['!merges']||[]).forEach(m=>{const r0=m.s.r-rg.s.r,c0=m.s.c-rg.s.c,v=(A[r0]||[])[c0];if(v===undefined||v==='')return;for(let r=r0;r<=m.e.r-rg.s.r;r++)for(let c=c0;c<=m.e.c-rg.s.c;c++){A[r]=A[r]||[];A[r][c]=v}});
+  const tb=cpToTable(A,nm);if(tb)out.push(tb)});
+ if(!out.length)throw new Error('Tidak ada data yang terbaca pada berkas.');return out}
+function cpParse(t){t=String(t||'').replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').trim();if(!t)throw new Error('Data kosong.');
  if(/^[\[{]/.test(t)){let j;try{j=JSON.parse(t)}catch(e){throw new Error('JSON tidak valid.')}return cpJson(j)}
- if(/^</.test(t)||/<table/i.test(t))return cpHtml(t);return cpText(t)}
-function cpGuess(keys,saved){const m={},used=new Set();for(const t of['mapel','kelas','fase','cp','atp']){const k=saved&&saved[t]&&keys.includes(saved[t])?saved[t]:keys.find(x=>!used.has(x)&&CPS_SYN[t].test(x));if(k){m[t]=k;used.add(k)}}return m}
-function cpBuild(raw,m,o){const g=(r,t)=>m[t]?String(r[m[t]]==null?'':r[m[t]]).trim():'',
- fase=x=>{x=String(x||'').trim();if(!x)return'';const mm=/^(?:fase\s*)?([A-F])\b/i.exec(x);return mm?'Fase '+mm[1].toUpperCase():x};
- let a=raw.map(r=>({mapel:g(r,'mapel')||(o.dm||'').trim(),kelas:g(r,'kelas')||'Semua',ks:!!g(r,'kelas'),fase:fase(g(r,'fase'))||o.df||'',cp:g(r,'cp'),atp:g(r,'atp')})).filter(r=>r.cp&&r.mapel);
- if(o.gr!==0){const mp=new Map();a.forEach(r=>{const k=cpNz(r.mapel)+'|'+cpNz(r.fase)+'|'+cpNz(r.cp);let e=mp.get(k);if(!e){e={...r,list:[]};mp.set(k,e)}if(r.atp&&!e.list.some(x=>cpNz(x)==cpNz(r.atp)))e.list.push(r.atp)});
-  a=[...mp.values()].map(e=>({...e,atp:e.list.length>1?e.list.map((x,i)=>/^\d+[.)]\s/.test(x)?x:(i+1)+'. '+x).join('\n'):(e.list[0]||'')}))}
- return a}
-function cpStatus(it){const rows=DB.data.cpatp||[],e=rows.find(r=>cpNz(r.Mapel||r.Keterangan)==cpNz(it.mapel)&&cpNz(r.CP)==cpNz(it.cp));if(!e)return'baru';return cpNz(e.ATP)==cpNz(it.atp)&&(!it.fase||cpNz(e.Fase)==cpNz(it.fase))?'sama':'berubah'}
-function cpApply(items,upd){const rows=DB.data.cpatp=DB.data.cpatp||[];let nb=0,np=0;
- items.forEach(it=>{const i=rows.findIndex(r=>cpNz(r.Mapel||r.Keterangan)==cpNz(it.mapel)&&cpNz(r.CP)==cpNz(it.cp));
-  if(i<0){rows.push({Keterangan:it.mapel,Mapel:it.mapel,Kelas:it.kelas||'Semua',Fase:it.fase,CP:it.cp,ATP:it.atp});nb++}
+ if(/^</.test(t)||/<table[\s>]/i.test(t))return cpHtml(t);
+ return cpLabeled(t)||cpMd(t)||cpDelimited(t)}
+
+/* ---------- bentuk item CP/ATP dari tabel + pemetaan ---------- */
+function cpRows(T,m,o){const x=cpCtx(T.ctx),g=(r,t)=>m[t]?String(r[m[t]]==null?'':r[m[t]]).trim():'',cr={mapel:'',fase:'',kelas:'',cp:''},out=[];
+ T.rows.forEach(r=>{const c={mapel:g(r,'mapel'),kelas:g(r,'kelas'),fase:g(r,'fase'),cp:g(r,'cp'),atp:g(r,'atp')};
+  if(o.fd!==0){/* sel kosong (hasil sel gabungan/rowspan) diisi dari baris di atasnya */
+   if(c.mapel&&c.mapel!=cr.mapel){cr.mapel=c.mapel;cr.fase='';cr.kelas='';cr.cp=''}
+   if(c.fase&&c.fase!=cr.fase){cr.fase=c.fase;cr.cp=''}
+   if(c.kelas&&c.kelas!=cr.kelas){cr.kelas=c.kelas;cr.cp=''}
+   if(c.cp)cr.cp=c.cp;
+   if(!c.mapel&&m.mapel)c.mapel=cr.mapel;if(!c.fase&&m.fase)c.fase=cr.fase;if(!c.kelas&&m.kelas)c.kelas=cr.kelas;
+   if(!c.cp&&c.atp&&m.cp)c.cp=cr.cp}
+  const mapel=c.mapel||x.mapel||(o.dm||'').trim(),kl=c.kelas||x.kelas;
+  if(!c.cp||!mapel)return;out.push({mapel,kelas:kl||'Semua',ks:!!kl,fase:cpFase(c.fase)||x.fase||o.df||'',cp:c.cp,atp:c.atp})});
+ return out}
+function cpGroup(a){const mp=new Map(),un=x=>String(x).replace(/^\s*(\d+[.)]|[-•*])\s+/,'');
+ a.forEach(r=>{const k=cpNz(r.mapel)+'|'+cpNz(r.fase)+'|'+cpNz(r.cp);let e=mp.get(k);if(!e){e={...r,list:[]};mp.set(k,e)}if(r.atp&&!e.list.some(x=>cpNz(x)==cpNz(r.atp)))e.list.push(r.atp)});
+ return[...mp.values()].map(e=>{const{list,...r}=e;return{...r,atp:list.length>1?list.map((x,i)=>(i+1)+'. '+un(x)).join('\n'):(list[0]||'')}})}
+function cpItems(TB,o){const a=[];TB.forEach(T=>{if(T.map&&T.map.cp)cpRows(T,T.map,o).forEach(r=>a.push(r))});return o.gr===0?a:cpGroup(a)}
+function cpPrep(TB,C){TB.forEach(T=>{const g=cpGuess(T,(C.maps||{})[T.sig]);T.map=g.map;T.src=g.src});return TB}
+const cpKey=(m,c)=>cpNz(m)+'|'+cpNz(c),
+ cpIdx=()=>{const m=new Map();(DB.data.cpatp||[]).forEach((r,i)=>{const k=cpKey(r.Mapel||r.Keterangan,r.CP);if(!m.has(k))m.set(k,i)});return m},
+ cpStatus=(it,ix)=>{const i=ix.get(cpKey(it.mapel,it.cp));if(i===undefined)return'baru';const e=DB.data.cpatp[i];return cpNz(e.ATP)==cpNz(it.atp)&&(!it.fase||cpNz(e.Fase)==cpNz(it.fase))?'sama':'berubah'};
+function cpApply(items,upd){const rows=DB.data.cpatp=DB.data.cpatp||[],ix=cpIdx();let nb=0,np=0;
+ items.forEach(it=>{const k=cpKey(it.mapel,it.cp),i=ix.get(k);
+  if(i===undefined){rows.push({Keterangan:it.mapel,Mapel:it.mapel,Kelas:it.kelas||'Semua',Fase:it.fase,CP:it.cp,ATP:it.atp});ix.set(k,rows.length-1);nb++}
   else if(upd&&(cpNz(rows[i].ATP)!=cpNz(it.atp)||(it.fase&&cpNz(rows[i].Fase)!=cpNz(it.fase)))){const o=rows[i];rows[i]={...o,Kelas:it.ks?it.kelas:o.Kelas,Fase:it.fase||o.Fase,ATP:it.atp||o.ATP};np++}});
  return{nb,np}}
-async function cpFetch(c){const u=c.proxy?c.proxy.replace('{url}',encodeURIComponent(c.api)):c.api;
+/* duplikat (Mapel + Kelas + CP sama) bisa muncul bila dua perangkat menyinkron bersamaan; simpan yang ATP-nya paling lengkap */
+const cpDupK=r=>cpNz(r.Mapel||r.Keterangan)+'|'+cpNz(r.Kelas)+'|'+cpNz(r.CP);
+function cpDupCount(){const s=new Set();let n=0;(DB.data.cpatp||[]).forEach(r=>{const k=cpDupK(r);if(s.has(k))n++;else s.add(k)});return n}
+function cpDedup(){const rows=DB.data.cpatp||[],m=new Map();
+ rows.forEach((r,i)=>{const k=cpDupK(r),e=m.get(k);if(e===undefined||String(r.ATP||'').length>=String(rows[e].ATP||'').length)m.set(k,i)});
+ const keep=new Set(m.values()),n=rows.length;DB.data.cpatp=rows.filter((_,i)=>keep.has(i));return n-DB.data.cpatp.length}
+/* ---------- pengambilan dari alamat ---------- */
+function cpSrc(u){u=String(u||'').trim();let m=/^https?:\/\/docs\.google\.com\/spreadsheets\/d\/([\w-]+)/.exec(u);
+ if(m){const g=/[#?&]gid=(\d+)/.exec(u);return'https://docs.google.com/spreadsheets/d/'+m[1]+'/gviz/tq?tqx=out:csv'+(g?'&gid='+g[1]:'')}
+ m=/^https?:\/\/github\.com\/([^/]+)\/([^/]+)\/blob\/(.+)$/.exec(u);if(m)return'https://raw.githubusercontent.com/'+m[1]+'/'+m[2]+'/'+m[3];return u}
+async function cpFetch(c){const s=cpSrc(c.api),u=c.proxy?c.proxy.replace('{url}',encodeURIComponent(s)):s;
  let r;try{r=await fetch(u,{headers:{Accept:'application/json, text/html;q=0.9, text/plain;q=0.8, */*;q=0.5'}})}catch(e){throw new Error('Tidak dapat mengambil data dari browser. Biasanya karena situs sumber tidak mengizinkan akses lintas-situs (CORS), alamat salah, atau tidak ada internet. Isi “Proxy CORS” milik Anda, atau pakai tempel/unggah data.')}
- if(!r.ok)throw new Error('Server sumber menjawab HTTP '+r.status+'.');return{txt:await r.text(),type:r.headers.get('content-type')||''}}
-async function cpAuto(){const c=cpsCfg();if(!c.auto||!c.api||!c.map||!me||me.r!='admin')return;if(Date.now()-(c.last||0)<20*3600*1000)return;
- try{const{txt}=await cpFetch(c),items=cpBuild(cpParse(txt),c.map,c),R=cpApply(items,!!c.upd);if(R.nb||R.np){save();aclToast('CP & ATP disinkronkan: '+R.nb+' baru'+(R.np?', '+R.np+' diperbarui':''))}
-  c.last=Date.now();c.msg='Sinkron otomatis '+new Date().toLocaleString('id-ID')+': '+R.nb+' baru, '+R.np+' diperbarui';c.err='';cpsSet(c)}catch(e){c.last=Date.now()-18*3600*1000;c.err='Sinkron otomatis gagal: '+(e.message||e);cpsSet(c)}}
-function cpatpSyncP(v){v.onclick=v.onchange=v.oninput=null;
- if(me.r!='admin'){v.innerHTML='<h2>Sinkron CP &amp; ATP</h2><div class="pnl">Halaman ini khusus Super Admin.</div>';return}
- const C=cpsCfg();let RAW=[],MAP={},ITEMS=[],SEL=new Set();
- v.innerHTML=`<h2>🔄 Sinkron CP &amp; ATP</h2>
- <div class="pnl"><b>Sumber data</b><div><small>Sumber: halaman <b>Inspirasi ATP</b> Kemendikdasmen. Halaman itu memuat datanya lewat JavaScript (pilih jenjang → mata pelajaran → Lihat ATP), sehingga yang dibaca di sini adalah <b>alamat data (endpoint)</b> yang dipanggil halaman tersebut. Browser juga bisa menolak akses lintas-situs (CORS); jika begitu isi Proxy CORS, atau pakai tempel/unggah data di bawah.</small></div>
- <details><summary>Cara menemukan alamat data</summary><small><ol><li>Buka <a href="${CPS_SITE}" target="_blank" rel="noopener">halaman sumber ↗</a>, tekan F12, pilih tab <b>Network</b> lalu filter <b>Fetch/XHR</b>.</li><li>Pilih jenjang dan mata pelajaran, tekan <b>Lihat ATP</b>.</li><li>Klik permintaan yang isinya data ATP, salin <b>Request URL</b>-nya, tempel di kolom Alamat data.</li></ol></small></details>
- <div class="row" style="align-items:end"><label style="flex:3 1 320px">Alamat data (JSON / HTML / CSV)<input data-c="api" value="${esc(C.api||'')}" placeholder="https://…"></label><label style="flex:2 1 260px">Proxy CORS (opsional, pakai {url})<input data-c="proxy" value="${esc(C.proxy||'')}" placeholder="https://proxy-anda.example/?url={url}"></label></div>
- <div class="row" style="align-items:end"><label>Mapel bawaan (jika sumber tanpa kolom mapel)<input data-c="dm" value="${esc(C.dm||'')}"></label><label>Fase bawaan<select data-c="df"><option value="">(ikuti sumber)</option>${['Fase A','Fase B','Fase C','Fase D','Fase E','Fase F'].map(x=>`<option ${C.df==x?'selected':''}>${x}</option>`).join('')}</select></label>
- <label><span><input type="checkbox" data-c="gr" ${C.gr===0?'':'checked'} style="width:auto"> Gabungkan baris dengan CP yang sama menjadi satu ATP bernomor</span></label></div>
- <div class="row" style="align-items:end"><label><span><input type="checkbox" data-c="upd" ${C.upd?'checked':''} style="width:auto"> Perbarui ATP/Fase data yang sudah ada (jika berbeda)</span></label><label><span><input type="checkbox" data-c="auto" ${C.auto?'checked':''} style="width:auto"> Sinkron otomatis sekali sehari saat Super Admin masuk (butuh alamat data &amp; pemetaan kolom tersimpan)</span></label></div>
- <div class="row"><button type="button" id="cpgo">🔄 Ambil &amp; pratinjau</button><a class="g" href="${CPS_SITE}" target="_blank" rel="noopener" style="padding:8px 12px">🔗 Buka halaman sumber</a></div>
- <div id="cpst">${C.err?`<div class="cvst er">⚠️ ${esc(C.err)}</div>`:C.msg?`<div class="cvst">${esc(C.msg)}</div>`:''}</div></div>
- <div class="pnl"><b>Tempel / unggah data</b><div><small>Alternatif tanpa alamat data: salin tabel dari halaman sumber lalu tempel di sini, atau unggah berkas JSON / CSV / HTML.</small></div>
- <textarea id="cpta" rows="5" style="width:100%" placeholder="Tempel tabel (dengan baris judul kolom), JSON, atau HTML di sini"></textarea><div class="row"><button type="button" class="g" id="cptb">📋 Baca data tempelan</button><label class="g" style="padding:8px 12px;cursor:pointer">📁 Unggah berkas<input type="file" id="cpfl" accept=".json,.csv,.txt,.html,.htm,.tsv" hidden></label></div></div>
+ if(!r.ok)throw new Error('Server sumber menjawab HTTP '+r.status+'.');const ty=r.headers.get('content-type')||'';
+ if(/spreadsheetml|ms-excel|opendocument\.spreadsheet/i.test(ty)||/\.(xlsx|xls|ods)([?#]|$)/i.test(s))return{bin:await r.arrayBuffer(),type:ty};
+ return{txt:await r.text(),type:ty}}
+async function cpAuto(){const c=cpsCfg();if(!c.auto||!c.api||!me||me.r!='admin')return;if(Date.now()-(c.last||0)<20*3600*1000)return;
+ try{const r=await cpFetch(c),TB=cpPrep(r.bin?cpXlsx(r.bin):cpParse(r.txt),c),R=cpApply(cpItems(TB,c),!!c.upd);if(R.nb||R.np){aclToast('CP & ATP disinkronkan: '+R.nb+' baru'+(R.np?', '+R.np+' diperbarui':''))}
+  c.last=Date.now();c.msg='Sinkron otomatis '+new Date().toLocaleString('id-ID')+': '+R.nb+' baru, '+R.np+' diperbarui';c.err='';cpsSet(c,1)}catch(e){c.last=Date.now()-18*3600*1000;c.err='Sinkron otomatis gagal: '+(e.message||e);cpsSet(c,1)}}
+
+/* ---------- tampilan: tab di dalam Master CP & ATP ---------- */
+const cpTabs=()=>`<div class="row np" id="cptabs" style="gap:6px;margin:6px 0"><button type="button" class="${CPT=='sync'?'g':''}" data-cpt="data">📋 Data Master</button><button type="button" class="${CPT=='sync'?'':'g'}" data-cpt="sync">🔄 Sinkron CP &amp; ATP</button></div>`;
+function cpTabBind(v){const t=v.querySelector('#cptabs');if(t)t.onclick=e=>{const b=e.target.closest('[data-cpt]');if(!b)return;CPT=b.dataset.cpt;cpatpRoute(v)}}
+function cpatpRoute(v){if(CPT=='sync'&&me&&me.r=='admin')cpatpSyncP(v);else{CPT='data';mcrud(v,MC.cpatp)}}
+function cpatpSyncP(v){v.onclick=v.onchange=v.oninput=v.onpaste=null;
+ if(!me||me.r!='admin'){v.innerHTML='<h2>Master CP &amp; ATP</h2><div class="pnl">Halaman ini khusus Super Admin.</div>';return}
+ const C=cpsCfg();let TB=[],ITEMS=[],SEL=new Set(),PH='',PT='';
+ const cloudOn=()=>{try{return!!(CL&&CL.on&&CL.url&&CL.key)}catch(e){return false}};
+ v.innerHTML=`<div class="np row"><div style="flex:1"><h2 style="margin:0">Master CP &amp; ATP</h2></div></div>${cpTabs()}
+ <div class="pnl" id="cpsx"></div>
+ <div class="pnl"><b>🔄 Sinkron CP &amp; ATP</b><div><small>Format yang dibaca otomatis: tabel Excel (.xlsx/.xls, tiap sheet satu tabel, sel gabungan didukung), CSV/TSV (pemisah koma, titik koma, tab, atau |), tabel Markdown, tabel HTML (termasuk salinan dari Word/Excel/web), JSON, dan teks berlabel (“Capaian Pembelajaran: …” / “Alur Tujuan Pembelajaran: …”). Kolom <b>CP = Capaian Pembelajaran</b> dan <b>ATP = Alur Tujuan Pembelajaran</b> dikenali dari judul kolom, atau dari isi kolom bila tidak ada judul.</small></div>
+ <details><summary>Ambil dari alamat (opsional)</summary><div><small>Sumber contoh: halaman <b>Inspirasi ATP</b> Kemendikdasmen. Halaman itu memuat datanya lewat JavaScript, sehingga yang dibaca adalah <b>alamat data (endpoint)</b>: buka <a href="${CPS_SITE}" target="_blank" rel="noopener">halaman sumber ↗</a>, tekan F12 → tab Network → Fetch/XHR, pilih jenjang &amp; mapel lalu <b>Lihat ATP</b>, salin Request URL-nya. Tautan Google Sheets (akses “siapa saja yang memiliki link”) dan berkas .xlsx/.csv di GitHub juga bisa langsung ditempel. Bila browser menolak (CORS), isi Proxy CORS atau pakai tempel/unggah di bawah.</small></div>
+ <div class="row" style="align-items:end"><label style="flex:3 1 320px">Alamat data (JSON / HTML / CSV / XLSX / Google Sheets)<input data-c="api" value="${esc(C.api||'')}" placeholder="https://…"></label><label style="flex:2 1 260px">Proxy CORS (opsional, pakai {url})<input data-c="proxy" value="${esc(C.proxy||'')}" placeholder="https://proxy-anda.example/?url={url}"></label></div>
+ <div class="row"><button type="button" id="cpgo">🔄 Ambil &amp; pratinjau</button><a class="g" href="${CPS_SITE}" target="_blank" rel="noopener" style="padding:8px 12px">🔗 Buka halaman sumber</a></div></details>
+ <div class="pnl"><b>📋 Tempel / unggah data</b><div><small>Salin tabel dari Word, Excel, Google Sheets, atau halaman web lalu tempel di sini (sel gabungan dan baris baru dalam sel tetap terbaca), atau unggah berkas.</small></div>
+ <textarea id="cpta" rows="5" style="width:100%" placeholder="Tempel tabel (dengan baris judul kolom), JSON, Markdown, atau HTML di sini"></textarea><div class="row"><button type="button" class="g" id="cptb">📋 Baca data tempelan</button><label class="g" style="padding:8px 12px;cursor:pointer">📁 Unggah berkas<input type="file" id="cpfl" accept=".json,.csv,.tsv,.txt,.md,.html,.htm,.xlsx,.xls,.ods" hidden></label></div></div>
+ <div class="row" style="align-items:end"><label>Mapel bawaan (jika sumber tanpa kolom mapel)<input data-c="dm" value="${esc(C.dm||'')}"></label><label>Fase bawaan<select data-c="df"><option value="">(ikuti sumber)</option>${['Fase A','Fase B','Fase C','Fase D','Fase E','Fase F'].map(x=>`<option ${C.df==x?'selected':''}>${x}</option>`).join('')}</select></label></div>
+ <div class="row"><label><span><input type="checkbox" data-c="gr" ${C.gr===0?'':'checked'} style="width:auto"> Gabungkan baris dengan CP yang sama menjadi satu ATP bernomor</span></label><label><span><input type="checkbox" data-c="fd" ${C.fd===0?'':'checked'} style="width:auto"> Isi sel kosong (CP / mapel / fase / kelas) dari baris di atasnya</span></label></div>
+ <div class="row"><label><span><input type="checkbox" data-c="upd" ${C.upd?'checked':''} style="width:auto"> Perbarui ATP/Fase data yang sudah ada (jika berbeda)</span></label><label><span><input type="checkbox" data-c="auto" ${C.auto?'checked':''} style="width:auto"> Sinkron otomatis sekali sehari saat Super Admin masuk (butuh alamat data)</span></label></div>
+ <div id="cpst">${C.err?`<div class="cvst er">⚠️ ${esc(C.err)}</div>`:''}</div></div>
  <div class="pnl" id="cpmp" hidden></div><div class="pnl" id="cppv" hidden></div>`;
+ cpTabBind(v);
  const q=s=>v.querySelector(s),st=q('#cpst'),inf=t=>{st.innerHTML=t?`<div class="cvst">${t}</div>`:''},er=t=>{st.innerHTML=`<div class="cvst er">⚠️ ${esc(t)}</div>`};
- const keys=()=>{const k=[];RAW.slice(0,60).forEach(r=>Object.keys(r).forEach(x=>{if(!k.includes(x))k.push(x)}));return k};
- const draw=()=>{ITEMS=cpBuild(RAW,MAP,C);const pv=q('#cppv');pv.hidden=false;const stt=ITEMS.map(cpStatus),n={baru:0,berubah:0,sama:0};stt.forEach(x=>n[x]++);
+ const stUI=()=>{const n=(DB.data.cpatp||[]).length,d=cpDupCount();q('#cpsx').innerHTML=`<b>☁️ Status antar perangkat</b><div class="cvst">${cloudOn()?'✅ Cloud aktif. Data Master CP &amp; ATP, alamat sumber, dan pemetaan kolom ikut tersinkron ke semua perangkat.':'⚠️ Cloud belum aktif, data hanya tersimpan di perangkat ini. Aktifkan di menu Server → Penyimpanan Cloud (isi Project URL &amp; anon key yang sama di semua perangkat).'}</div><small>${n} baris CP &amp; ATP di perangkat ini${d?' · <b>'+d+'</b> duplikat':''}${C.msg?' · '+esc(C.msg):''}</small><div class="row">${d?'<button class="g" type="button" id="cpdd">🧹 Rapikan duplikat</button>':''}${cloudOn()?'<button class="g" type="button" id="cpcs">☁️ Sinkronkan cloud sekarang</button>':''}<small id="cpcm"></small></div>`};
+ const persist=()=>{C.maps=C.maps||{};TB.forEach(T=>{C.maps[T.sig]={...T.map}});cpsSet(C)};
+ const draw=()=>{ITEMS=cpItems(TB,C);const pv=q('#cppv');pv.hidden=!TB.length;if(!TB.length)return;const ix=cpIdx(),stt=ITEMS.map(it=>cpStatus(it,ix)),n={baru:0,berubah:0,sama:0};stt.forEach(x=>n[x]++);
   SEL=new Set(ITEMS.map((_,i)=>i).filter(i=>stt[i]=='baru'||(C.upd&&stt[i]=='berubah')));
-  const lim=Math.min(300,ITEMS.length);pv.innerHTML=`<b>Pratinjau</b> <small>${ITEMS.length} CP terbaca · <b>${n.baru}</b> baru · <b>${n.berubah}</b> berubah · ${n.sama} sama${RAW.length&&!ITEMS.length?' · tidak ada baris yang punya CP & mapel (cek pemetaan kolom / Mapel bawaan)':''}</small>
-  <div class="tw"><table><tr><th><input type="checkbox" id="cpall" checked style="width:auto"></th><th>Status</th><th>Mapel</th><th>Fase</th><th>CP</th><th>ATP</th></tr>${ITEMS.slice(0,lim).map((it,i)=>`<tr><td><input type="checkbox" data-r="${i}" ${SEL.has(i)?'checked':''} style="width:auto"></td><td>${stt[i]}</td><td>${esc(it.mapel)}</td><td>${esc(it.fase)}</td><td>${esc(it.cp.slice(0,140))}${it.cp.length>140?'…':''}</td><td>${esc(it.atp.slice(0,140))}${it.atp.length>140?'…':''}</td></tr>`).join('')}</table></div>${ITEMS.length>lim?`<small>Menampilkan ${lim} dari ${ITEMS.length} baris (semuanya ikut diproses).</small>`:''}
+  const noCp=TB.every(T=>!T.map.cp),lim=Math.min(300,ITEMS.length),why=ITEMS.length?'':noCp?' · kolom CP belum terdeteksi, pilih di “Deteksi kolom”':' · tidak ada baris yang punya CP &amp; mata pelajaran (pilih kolom Mata pelajaran atau isi Mapel bawaan)';
+  pv.innerHTML=`<b>Pratinjau</b> <small>${ITEMS.length} CP terbaca · <b>${n.baru}</b> baru · <b>${n.berubah}</b> berubah · ${n.sama} sama${why}</small>
+  <div class="tw"><table><tr><th><input type="checkbox" id="cpall" checked style="width:auto"></th><th>Status</th><th>Mapel</th><th>Fase</th><th>Kelas</th><th>CP</th><th>ATP</th></tr>${ITEMS.slice(0,lim).map((it,i)=>`<tr><td><input type="checkbox" data-r="${i}" ${SEL.has(i)?'checked':''} style="width:auto"></td><td>${stt[i]}</td><td>${esc(it.mapel)}</td><td>${esc(it.fase)}</td><td>${esc(it.ks?it.kelas:'')}</td><td>${esc(it.cp.slice(0,140))}${it.cp.length>140?'…':''}</td><td>${esc(it.atp.slice(0,140))}${it.atp.length>140?'…':''}</td></tr>`).join('')}</table></div>${ITEMS.length>lim?`<small>Menampilkan ${lim} dari ${ITEMS.length} baris (semuanya ikut diproses).</small>`:''}
   <div class="row"><button type="button" id="cpap" ${ITEMS.length?'':'disabled'}>💾 Simpan terpilih ke Master CP &amp; ATP</button></div>`;
   const all=q('#cpall');if(all)all.checked=ITEMS.slice(0,lim).every((_,i)=>SEL.has(i))};
- const mapUI=()=>{const k=keys(),mp=q('#cpmp');mp.hidden=false;const sel=(t,l)=>`<label>${l}<select data-m="${t}"><option value="">(tidak ada)</option>${k.map(x=>`<option ${MAP[t]==x?'selected':''}>${esc(x)}</option>`).join('')}</select></label>`;
-  mp.innerHTML=`<b>Pemetaan kolom</b> <small>(${RAW.length} baris terbaca, ${k.length} kolom). Sesuaikan jika tebakan otomatis kurang tepat; pilihan ini dipakai juga oleh sinkron otomatis.</small><div class="row">${sel('mapel','Mata pelajaran')}${sel('fase','Fase')}${sel('kelas','Kelas')}${sel('cp','CP')}${sel('atp','ATP')}</div>`};
- const load=(raw,note)=>{RAW=raw;MAP=cpGuess(keys(),C.map);C.map=MAP;cpsSet(C);mapUI();draw();inf(note||'')};
+ const mapUI=()=>{const mp=q('#cpmp');mp.hidden=!TB.length;if(!TB.length)return;
+  const opt=(T,t)=>`<select data-m="${t}" data-ti="${TB.indexOf(T)}"><option value="">(tidak ada)</option>${T.head.map(x=>`<option value="${esc(x)}" ${T.map[t]===x?'selected':''}>${esc(x)}</option>`).join('')}</select>`,
+   bd=(T,t)=>{const s=T.src[t];return T.map[t]?`<small style="font-size:11px;background:#8882;padding:1px 6px;border-radius:8px">${s=='judul'?'dari judul':s=='isi'?'dari isi':s=='manual'?'manual':'tersimpan'}</small>`:(t=='cp'||t=='atp'?'<small style="color:#dc2626">belum ditemukan, pilih manual</small>':'')},
+   lab=(T,t,l)=>`<label>${l} ${bd(T,t)}${opt(T,t)}</label>`,
+   smp=(T,t)=>{const h=T.map[t];if(!h)return'';const r=T.rows.find(r=>String(r[h]||'').trim());return r?String(r[h]).trim().slice(0,110):''};
+  mp.innerHTML=`<b>🔍 Deteksi kolom</b> <small>${TB.length} tabel · ${TB.reduce((a,T)=>a+T.rows.length,0)} baris terbaca. Periksa contoh isi di bawah dan sesuaikan bila tebakan kurang tepat; pilihan disimpan dan dipakai juga oleh sinkron otomatis di semua perangkat.</small>`+TB.map((T,i)=>`<details ${i<3?'open':''}><summary><b>${TB.length>1?'Tabel '+(i+1):'Tabel'}</b>${T.ctx?' · '+esc(T.ctx.slice(0,70)):''} · ${T.rows.length} baris, ${T.head.length} kolom</summary><div class="row" style="align-items:end">${lab(T,'cp','CP (Capaian Pembelajaran)')}${lab(T,'atp','ATP (Alur Tujuan Pembelajaran)')}${lab(T,'mapel','Mata pelajaran')}${lab(T,'fase','Fase')}${lab(T,'kelas','Kelas')}<button type="button" class="g" data-sw="${i}">⇄ Tukar CP ↔ ATP</button></div><small>Contoh CP: <i>${esc(smp(T,'cp'))||'-'}</i><br>Contoh ATP: <i>${esc(smp(T,'atp'))||'-'}</i></small></details>`).join('')};
+ const load=(T,note)=>{TB=cpPrep(T,C);mapUI();draw();inf(note||'')};
+ stUI();
  v.oninput=v.onchange=e=>{const t=e.target;
-  if(t.dataset.c){const k=t.dataset.c;C[k]=t.type=='checkbox'?(k=='gr'?(t.checked?1:0):t.checked):t.value.trim();cpsSet(C);if(RAW.length&&(k=='dm'||k=='df'||k=='gr'||k=='upd'))draw();return}
-  if(t.dataset.m!==undefined){MAP[t.dataset.m]=t.value;C.map=MAP;cpsSet(C);draw();return}
-  if(t.id=='cpall'){document.querySelectorAll('#cppv [data-r]').forEach(c=>{c.checked=t.checked;t.checked?SEL.add(+c.dataset.r):SEL.delete(+c.dataset.r)});return}
+  if(t.dataset.c){const k=t.dataset.c;C[k]=t.type=='checkbox'?(k=='gr'||k=='fd'?(t.checked?1:0):t.checked):t.value.trim();cpsSet(C);if(TB.length&&['dm','df','gr','fd','upd'].includes(k))draw();return}
+  if(t.dataset.m!==undefined){const T=TB[+t.dataset.ti];if(!T)return;T.map[t.dataset.m]=t.value;T.src[t.dataset.m]='manual';persist();mapUI();draw();return}
+  if(t.id=='cpall'){v.querySelectorAll('#cppv [data-r]').forEach(c=>{c.checked=t.checked;t.checked?SEL.add(+c.dataset.r):SEL.delete(+c.dataset.r)});return}
   if(t.dataset.r!==undefined){t.checked?SEL.add(+t.dataset.r):SEL.delete(+t.dataset.r);return}
-  if(t.id=='cpfl'&&t.files[0]){const f=t.files[0],rd=new FileReader();rd.onload=()=>{q('#cpta').value=String(rd.result).slice(0,2000000);try{load(cpParse(rd.result),'Berkas “'+esc(f.name)+'” dibaca.')}catch(x){er(x.message)}};rd.readAsText(f);t.value=''}};
+  if(t.id=='cpfl'&&t.files[0]){const f=t.files[0];t.value='';PH='';(async()=>{try{if(/\.(xlsx|xls|ods)$/i.test(f.name)){q('#cpta').value='';load(cpXlsx(await f.arrayBuffer()),'Berkas “'+esc(f.name)+'” dibaca.')}else{const tx=await f.text();q('#cpta').value=tx.slice(0,2000000);load(cpParse(tx),'Berkas “'+esc(f.name)+'” dibaca.')}}catch(x){er(x.message)}})()}};
+ v.onpaste=e=>{if(e.target.id!='cpta')return;const h=e.clipboardData&&e.clipboardData.getData('text/html');
+  if(h&&/<table[\s>]/i.test(h)){e.preventDefault();e.target.value=(e.clipboardData.getData('text/plain')||'').slice(0,2000000);PH=h;PT=e.target.value;try{load(cpHtml(h),'Tabel dari clipboard dibaca (sel gabungan dan baris baru dalam sel dipertahankan).')}catch(x){er(x.message)}}};
  v.onclick=async e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.id=='cptb'){try{load(cpParse(q('#cpta').value),'Data tempelan dibaca.')}catch(x){er(x.message)}return}
-  if(b.id=='cpgo'){if(!C.api)return er('Isi alamat data terlebih dahulu (lihat “Cara menemukan alamat data”), atau gunakan tempel/unggah data.');if(!/^https?:\/\//i.test(C.api))return er('Alamat data harus diawali http:// atau https://');
-   b.disabled=true;inf('Mengambil data…');try{const r=await cpFetch(C);let raw;try{raw=cpParse(r.txt)}catch(x){inf('');st.innerHTML=`<div class="cvst er">⚠️ ${esc(x.message)}<details><summary>Lihat awal respons (${esc(r.type)}, ${r.txt.length} karakter)</summary><pre style="white-space:pre-wrap;max-height:200px;overflow:auto">${esc(r.txt.slice(0,1500))}</pre></details></div>`;return}
-    C.last=Date.now();load(raw,'Data diambil ('+esc(r.type||'tipe tidak diketahui')+', '+raw.length+' baris).')}catch(x){er(x.message)}finally{b.disabled=false}return}
-  if(b.id=='cpap'){const it=[...SEL].sort((a,c)=>a-c).map(i=>ITEMS[i]).filter(Boolean);if(!it.length)return er('Tidak ada baris yang dipilih.');const R=cpApply(it,!!C.upd);save();C.msg='Disimpan '+new Date().toLocaleString('id-ID')+': '+R.nb+' baru, '+R.np+' diperbarui';C.err='';cpsSet(C);inf(esc(C.msg));draw()}};
+  if(b.dataset.sw!==undefined){const T=TB[+b.dataset.sw];if(T){[T.map.cp,T.map.atp]=[T.map.atp,T.map.cp];T.src.cp=T.src.atp='manual';persist();mapUI();draw()}return}
+  if(b.id=='cptb'){try{const ta=q('#cpta').value;load(PH&&ta===PT?cpHtml(PH):cpParse(ta),'Data tempelan dibaca.')}catch(x){er(x.message)}return}
+  if(b.id=='cpgo'){if(!C.api)return er('Isi alamat data terlebih dahulu, atau gunakan tempel/unggah data.');if(!/^https?:\/\//i.test(C.api))return er('Alamat data harus diawali http:// atau https://');
+   b.disabled=true;inf('Mengambil data…');try{const r=await cpFetch(C);let T;try{T=r.bin?cpXlsx(r.bin):cpParse(r.txt)}catch(x){st.innerHTML=`<div class="cvst er">⚠️ ${esc(x.message)}${r.txt?`<details><summary>Lihat awal respons (${esc(r.type)}, ${r.txt.length} karakter)</summary><pre style="white-space:pre-wrap;max-height:200px;overflow:auto">${esc(r.txt.slice(0,1500))}</pre></details>`:''}</div>`;return}
+    PH='';load(T,'Data diambil ('+esc(r.type||'tipe tidak diketahui')+', '+T.reduce((a,x)=>a+x.rows.length,0)+' baris).')}catch(x){er(x.message)}finally{b.disabled=false}return}
+  if(b.id=='cpap'){const it=[...SEL].sort((a,c)=>a-c).map(i=>ITEMS[i]).filter(Boolean);if(!it.length)return er('Tidak ada baris yang dipilih.');const R=cpApply(it,!!C.upd);persist();if(C.api)C.last=Date.now();C.msg='Disimpan '+new Date().toLocaleString('id-ID')+': '+R.nb+' baru, '+R.np+' diperbarui';C.err='';cpsSet(C,1);inf(esc(C.msg));stUI();draw();return}
+  if(b.id=='cpdd'){const n=cpDedup();save();C.msg='Rapikan duplikat: '+n+' baris dihapus';cpsSet(C,1);stUI();draw();return}
+  if(b.id=='cpcs'){b.disabled=true;q('#cpcm').textContent='Menyinkronkan…';try{q('#cpcm').textContent=await cloudSync()}catch(x){q('#cpcm').textContent='⚠️ '+(x.message||x)}b.disabled=false;return}};
 }
 
 /* ============================ Cuaca (Open-Meteo) ============================ */
