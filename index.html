@@ -482,9 +482,9 @@ function nav(){
  $('#side').onclick=e=>{const a=e.target.closest('a');if(a){e.preventDefault();go(a.dataset.id);side.classList.remove('open')}};}
 function title(id,a=M[me.r]){for(const i of a){if(i.id==id)return i.t;if(i.c){const t=title(id,i.c);if(t)return t}}}
 function cleanDB(){try{if(!DB||typeof DB!='object')return;hapusContoh(DB);if(Array.isArray(DB.users))DB.users=DB.users.filter(x=>x&&typeof x=='object');if(DB.data&&typeof DB.data=='object')Object.keys(DB.data).forEach(k=>{const v=DB.data[k];if(Array.isArray(v)&&v.some(x=>x==null||typeof x!='object'))DB.data[k]=v.filter(x=>x&&typeof x=='object')})}catch(e){console.error('cleanDB',e)}}
-function go(id){cleanDB();try{kopStop()}catch(e){}try{cvStop()}catch(e){}if(aclBlock(id)){alert('Akun Anda tidak memiliki akses ke menu ini.');id='dash'}if(id=='cpatp'&&cur!='cpatp')CPT='data';cur=id;logA('Akses Menu',title(id)||id,'Membuka halaman '+(title(id)||id));document.querySelectorAll('#side a').forEach(a=>a.classList.toggle('on',a.dataset.id==id));
+function go(id){cleanDB();try{kopStop()}catch(e){}try{cvStop()}catch(e){}if(aclBlock(id)){alert('Akun Anda tidak memiliki akses ke menu ini.');id='dash'}cur=id;logA('Akses Menu',title(id)||id,'Membuka halaman '+(title(id)||id));document.querySelectorAll('#side a').forEach(a=>a.classList.toggle('on',a.dataset.id==id));
  const t=title(id)||'';$('#ttl').textContent=t;const v=$('#view');
- const P={...CVP,kalkulator:kalkulatorP,kalender:kalenderP,gamelaunch:gameLaunchP,cuaca:cuacaP,media:mediaP,downloader:downloaderP,kupon:kuponP,koperasi:koperasiP,koptagih:koptagihP,pesertaekskul:pesertaP,dash,profilsaya:profilP,profilguru:pgP,sapansa:sapP,sekolah:skP,users,db:dbp,server,tampilan:setp,nilai:nilaiP,jadwal:jadwalP,ping,khs,rekab:rekap,m_siswa:v=>masterP(v,'siswa'),m_guru:v=>masterP(v,'guru'),ljk:ljkP,kartu:kartuP,dokumen:dokP,mapel:v=>me.r=='siswa'?mapelS(v):mcrud(v,MC.mapel),cpatp:cpatpRoute,cpatpsync:v=>{CPT='sync';go('cpatp')},ekskul:v=>mcrud(v,MC.ekskul),prestasi:v=>mcrud(v,MC.prestasi),game:gameP,umum:umumP,urutmenu:urutP,keu:v=>keuP(v,'Semua'),kas:v=>keuP(v,'Kas'),infaq:v=>keuP(v,'Infaq'),adiwiyata:v=>keuP(v,'Adiwiyata')};syncKep();P[id]?P[id](v):INFO[id]?infoP(v,id):table(v,id,t);aclApply(v)}
+ const P={...CVP,kalkulator:kalkulatorP,kalender:kalenderP,gamelaunch:gameLaunchP,cuaca:cuacaP,media:mediaP,downloader:downloaderP,kupon:kuponP,koperasi:koperasiP,koptagih:koptagihP,pesertaekskul:pesertaP,dash,profilsaya:profilP,profilguru:pgP,sapansa:sapP,sekolah:skP,users,db:dbp,server,tampilan:setp,nilai:nilaiP,jadwal:jadwalP,ping,khs,rekab:rekap,m_siswa:v=>masterP(v,'siswa'),m_guru:v=>masterP(v,'guru'),ljk:ljkP,kartu:kartuP,dokumen:dokP,mapel:v=>me.r=='siswa'?mapelS(v):mcrud(v,MC.mapel),cpatp:v=>mcrud(v,MC.cpatp),cpatpsync:v=>{TBS.cpatp='🔄 Sinkron CP & ATP';go('cpatp')},ekskul:v=>mcrud(v,MC.ekskul),prestasi:v=>mcrud(v,MC.prestasi),game:gameP,umum:umumP,urutmenu:urutP,keu:v=>keuP(v,'Semua'),kas:v=>keuP(v,'Kas'),infaq:v=>keuP(v,'Infaq'),adiwiyata:v=>keuP(v,'Adiwiyata')};syncKep();P[id]?P[id](v):INFO[id]?infoP(v,id):table(v,id,t);aclApply(v)}
 
 function dashS(v){
  const n=k=>(DB.data[k]||[]).length,ks=Object.keys(DB.data),mx=Math.max(1,...ks.map(n));
@@ -1612,7 +1612,7 @@ function mapelRekap(){const rows=(DB.data.mapel||[]).filter(r=>r&&String(r.Mapel
  const trs=kls.map(k=>{const u=uniq(rows.filter(r=>kfOk(r.Kelas,k)));return `<tr><td>${esc(k)}</td><td>${sis.filter(x=>KN(x.k)==KN(k)).length}</td><td><b>${u.length}</b></td><td>${esc(u.join(', '))}</td></tr>`}).join(''),bad=[...new Set(rows.map(r=>String(r.Kelas||'').trim()).filter(x=>x&&!isAllK(x)&&!kls.some(k=>kfOk(x,k))))];
  return `<div class="pnl tw"><b>📊 Jumlah Mata Pelajaran per Kelas</b><table><tr><th>Kelas</th><th>Siswa</th><th>Jumlah Mapel</th><th>Daftar Mata Pelajaran</th></tr>${trs}</table><small>Dihitung dari kolom Kelas Target: Semua/kosong = semua kelas; "4" = kelas 4 (juga 4A, 4B); "3-6" = kelas 3 sampai 6; "Fase A/B/C" didukung. Mapel sama untuk beberapa agama dihitung sekali. Total ${uniq(rows).length} mata pelajaran terdaftar.${bad.length?' ⚠️ Kelas tidak cocok dengan kelas siswa mana pun: '+bad.map(esc).join(', ')+'.':''}</small></div>`}
 function mcrud(v,c){const P='mc',rows=DB.data[c.id]=DB.data[c.id]||[],sp=c.spec(),z=i=>$('#'+i);let ed=null,q='',kf='';
- v.innerHTML=`<div class="np row"><div style="flex:1"><h2 style="margin:0">${c.title}</h2></div>${exportBtns(c.id,1)}</div>${c.tabs?c.tabs():''}<div class="pnl np"><b>${c.icon} ${c.form}</b>${c.desc?`<p><small>${c.desc}</small></p>`:''}${c.top||''}${fh(P,sp)}<div class="row"><button id="mcs" type="button">💾 ${c.save}</button><button class="g" id="mcr" type="button">Reset</button></div></div>
+ v.innerHTML=`<div class="np row"><div style="flex:1"><h2 style="margin:0">${c.title}</h2></div>${exportBtns(c.id,1)}</div><div class="pnl np"><b>${c.icon} ${c.form}</b>${c.desc?`<p><small>${c.desc}</small></p>`:''}${c.top||''}${fh(P,sp)}<div class="row"><button id="mcs" type="button">💾 ${c.save}</button><button class="g" id="mcr" type="button">Reset</button></div></div>
  <div class="pnl np"><div class="row"><input id="mcq" placeholder="🔍 Cari...">${c.kf?`<select id="mck"><option value="">Semua kelas</option>${opt(KL2())}</select>`:''}</div><small id="mcn"></small> ${bkBar}</div>
  <div class="pnl tw"><table><tr>${bkTh}${c.cols.map(x=>`<th>${x}</th>`).join('')}<th class="np"></th></tr><tbody id="mct"></tbody></table></div>`;
  fset(P,sp,c.defs||{});
@@ -1631,8 +1631,8 @@ const MC={
   top:`<div class="row"><button class="g" id="cm1" type="button">✍️ Manual</button><button class="g" id="cm2" type="button">🪄 AI</button></div><div id="cai" hidden class="pnl"><div class="row"><input id="cait" placeholder="Mapel & topik, mis. Matematika pecahan kelas 4"><button id="caig" type="button">🪄 Buat dengan AI</button></div></div>`,
   spec:()=>[[['CP','Capaian Pembelajaran (CP)','textarea',3,2],['ATP','Alur Tujuan Pembelajaran (ATP)','textarea',3,2],['Kelas','Kelas','text'],['Fase','Fase','select',['Fase A','Fase B','Fase C','Fase D','Fase E','Fase F']]],[['Keterangan','Keterangan (Mapel / Catatan), mis. Pendidikan Agama Islam','text',0,3]]],
   pre:o=>({...o,Mapel:o.Keterangan}),
-  tabs:()=>cpTabs(),
-  init:(z,v)=>{cpTabBind(v);z('cm1').onclick=()=>{z('cai').hidden=true};z('cm2').onclick=()=>{z('cai').hidden=false};z('caig').onclick=async()=>{const t=z('cait').value.trim();if(!t)return alert('Isi mapel dan topik.');z('caig').disabled=true;let o=null,note='';try{o=await aiJ('Susun Capaian Pembelajaran (CP) dan Alur Tujuan Pembelajaran (ATP) Kurikulum Merdeka SD untuk: '+t+'. Balas HANYA JSON {"cp":"...","atp":"...","mapel":"..."}')}catch(e){note='AI gagal ('+e.message+'). Memakai templat bawaan.'}
+  tail:()=>{Promise.resolve().then(()=>{const b=$('#cpsync');if(b)cpSyncMount(b)});return'<div id="cpsync"></div>'},
+  init:z=>{z('cm1').onclick=()=>{z('cai').hidden=true};z('cm2').onclick=()=>{z('cai').hidden=false};z('caig').onclick=async()=>{const t=z('cait').value.trim();if(!t)return alert('Isi mapel dan topik.');z('caig').disabled=true;let o=null,note='';try{o=await aiJ('Susun Capaian Pembelajaran (CP) dan Alur Tujuan Pembelajaran (ATP) Kurikulum Merdeka SD untuk: '+t+'. Balas HANYA JSON {"cp":"...","atp":"...","mapel":"..."}')}catch(e){note='AI gagal ('+e.message+'). Memakai templat bawaan.'}
    if(!o)o={cp:'Peserta didik mampu memahami dan menerapkan '+t+'.',atp:'1. Mengenal konsep\n2. Menerapkan\n3. Merefleksikan',mapel:t};z('mcCP').value=S(pick(o,'cp'));z('mcATP').value=S(pick(o,'atp'));if(!z('mcKeterangan').value)z('mcKeterangan').value=S(pick(o,'mapel'));z('caig').disabled=false;if(note)alert(note)}}},
  ekskul:{id:'ekskul',title:'Master Ekstrakurikuler',icon:'🏅',form:'Form Input / Edit Master Ekstrakurikuler',desc:'Daftar ini muncul pada Form Data Siswa dan Form Penilaian Ekstrakurikuler.',save:'Simpan',req:['Ekstrakurikuler'],cols:['Ekstrakurikuler','Pembina','Jadwal','Pelatih'],
   spec:()=>[[['Ekstrakurikuler','Nama Ekstrakurikuler (mis. Pramuka)','text',0,2],['Pembina','Pembina (pilih dari guru terdaftar, bisa lebih dari 1)','multi',GRL().map(glab),3],['Jadwal','Jadwal (opsional)','text',0,2],['Pelatih','Nama Pelatih (opsional)','text',0,2]]],
@@ -2851,7 +2851,7 @@ const TABS={
  users:()=>({t:[['➕ Form Akun','#add'],['👥 Daftar Akun','#tp,.tw']]}),
  m_siswa:()=>({t:[['📝 Form Data','#msv'],['👥 Daftar','#mq,.tw']]}),
  m_guru:()=>({t:[['📝 Form Data','#msv'],['👥 Daftar','#mq,.tw']]}),
- mapel:MC_T,cpatp:MC_T,ekskul:MC_T,prestasi:MC_T,game:MC_T,
+ mapel:MC_T,cpatp:()=>({t:[...MC_T().t,['🔄 Sinkron CP & ATP','#cpsync']]}),ekskul:MC_T,prestasi:MC_T,game:MC_T,
  keu:()=>({t:[['📈 Ringkasan','>.cards,[data-kc]'],['➕ Input Transaksi','#ku5'],['📋 Daftar Transaksi','[data-kt]']]}),
  server:()=>({t:[['🕐 Status & Jam','>.cards,#sk'],['🔑 API Key AI','#gmp'],['☁️ Cloud Supabase','#cld'],['🕘 Riwayat','#riw'],['📡 Pantau','#pnt'],['📶 Ping Jaringan','#pgp']]}),
  db:()=>({t:[['💾 Cadangan','#ej0'],['🗑 Hapus','#hps'],['⚡ Impor Super Cepat & Spreadsheet','#fsi'],['⬆ Impor/Ekspor Parsial','#pip'],['🔄 Status Sinkron','#sst']]}),
@@ -3977,7 +3977,7 @@ function kuponP(v){v.onclick=v.onchange=v.oninput=v.onkeydown=null;
 /* ============================ Sinkron CP & ATP (halaman/tab di dalam Master CP & ATP) ============================ */
 /* Pengaturan sumber, pemetaan kolom & status disimpan di DB.set.cpsync (bukan localStorage) sehingga ikut tersinkron ke semua perangkat. */
 const CPS_K='mysapansa_cpsync',CPS_SITE='https://guru.kemendikdasmen.go.id/kurikulum/referensi-penerapan/capaian-pembelajaran/inspirasi-atp/',CPS_T=['cp','atp','mapel','fase','kelas'];
-let CPT='data',cpsTm=null;
+let cpsTm=null;
 const cpsCfg=()=>{const s=DB.set=DB.set||{};if(!s.cpsync||typeof s.cpsync!='object'){let o={};try{o=JSON.parse(localStorage.getItem(CPS_K))||{}}catch(e){}delete o.map;s.cpsync=o}return s.cpsync},
  cpsSet=(o,now)=>{DB.set=DB.set||{};DB.set.cpsync=o;clearTimeout(cpsTm);if(now)save();else cpsTm=setTimeout(save,600)},
  cpNz=t=>String(t||'').toLowerCase().replace(/\s+/g,' ').trim(),
@@ -4148,38 +4148,38 @@ function cpDedup(){const rows=DB.data.cpatp||[],m=new Map();
 /* ---------- pengambilan dari alamat ---------- */
 function cpSrc(u){u=String(u||'').trim();let m=/^https?:\/\/docs\.google\.com\/spreadsheets\/d\/([\w-]+)/.exec(u);
  if(m){const g=/[#?&]gid=(\d+)/.exec(u);return'https://docs.google.com/spreadsheets/d/'+m[1]+'/gviz/tq?tqx=out:csv'+(g?'&gid='+g[1]:'')}
+ m=/^https?:\/\/docs\.google\.com\/document\/d\/([\w-]+)/.exec(u);if(m)return'https://docs.google.com/document/d/'+m[1]+'/export?format=html';
+ m=/^https?:\/\/drive\.google\.com\/(?:file\/d\/|open\?(?:[^#]*&)?id=|uc\?(?:[^#]*&)?id=)([\w-]+)/.exec(u);if(m)return'https://drive.google.com/uc?export=download&id='+m[1];
  m=/^https?:\/\/github\.com\/([^/]+)\/([^/]+)\/blob\/(.+)$/.exec(u);if(m)return'https://raw.githubusercontent.com/'+m[1]+'/'+m[2]+'/'+m[3];return u}
 async function cpFetch(c){const s=cpSrc(c.api),u=c.proxy?c.proxy.replace('{url}',encodeURIComponent(s)):s;
  let r;try{r=await fetch(u,{headers:{Accept:'application/json, text/html;q=0.9, text/plain;q=0.8, */*;q=0.5'}})}catch(e){throw new Error('Tidak dapat mengambil data dari browser. Biasanya karena situs sumber tidak mengizinkan akses lintas-situs (CORS), alamat salah, atau tidak ada internet. Isi “Proxy CORS” milik Anda, atau pakai tempel/unggah data.')}
- if(!r.ok)throw new Error('Server sumber menjawab HTTP '+r.status+'.');const ty=r.headers.get('content-type')||'';
- if(/spreadsheetml|ms-excel|opendocument\.spreadsheet/i.test(ty)||/\.(xlsx|xls|ods)([?#]|$)/i.test(s))return{bin:await r.arrayBuffer(),type:ty};
- return{txt:await r.text(),type:ty}}
+ if(!r.ok)throw new Error('Server sumber menjawab HTTP '+r.status+'.');const ty=r.headers.get('content-type')||'',buf=await r.arrayBuffer(),h=new Uint8Array(buf.slice(0,4));
+ if((h[0]==0x50&&h[1]==0x4B)||(h[0]==0xD0&&h[1]==0xCF&&h[2]==0x11))return{bin:buf,type:ty};/* xlsx/ods (zip) atau xls lama, dikenali dari isi berkas */
+ return{txt:new TextDecoder('utf-8').decode(buf),type:ty}}
 async function cpAuto(){const c=cpsCfg();if(!c.auto||!c.api||!me||me.r!='admin')return;if(Date.now()-(c.last||0)<20*3600*1000)return;
  try{const r=await cpFetch(c),TB=cpPrep(r.bin?cpXlsx(r.bin):cpParse(r.txt),c),R=cpApply(cpItems(TB,c),!!c.upd);if(R.nb||R.np){aclToast('CP & ATP disinkronkan: '+R.nb+' baru'+(R.np?', '+R.np+' diperbarui':''))}
   c.last=Date.now();c.msg='Sinkron otomatis '+new Date().toLocaleString('id-ID')+': '+R.nb+' baru, '+R.np+' diperbarui';c.err='';cpsSet(c,1)}catch(e){c.last=Date.now()-18*3600*1000;c.err='Sinkron otomatis gagal: '+(e.message||e);cpsSet(c,1)}}
 
-/* ---------- tampilan: tab di dalam Master CP & ATP ---------- */
-const cpTabs=()=>`<div class="row np" id="cptabs" style="gap:6px;margin:6px 0"><button type="button" class="${CPT=='sync'?'g':''}" data-cpt="data">📋 Data Master</button><button type="button" class="${CPT=='sync'?'':'g'}" data-cpt="sync">🔄 Sinkron CP &amp; ATP</button></div>`;
-function cpTabBind(v){const t=v.querySelector('#cptabs');if(t)t.onclick=e=>{const b=e.target.closest('[data-cpt]');if(!b)return;CPT=b.dataset.cpt;cpatpRoute(v)}}
-function cpatpRoute(v){if(CPT=='sync'&&me&&me.r=='admin')cpatpSyncP(v);else{CPT='data';mcrud(v,MC.cpatp)}}
-function cpatpSyncP(v){v.onclick=v.onchange=v.oninput=v.onpaste=null;
- if(!me||me.r!='admin'){v.innerHTML='<h2>Master CP &amp; ATP</h2><div class="pnl">Halaman ini khusus Super Admin.</div>';return}
+/* ---------- tampilan: panel Sinkron CP & ATP (tab ketiga di bar tab bawaan Master CP & ATP, lihat TABS.cpatp) ---------- */
+function cpSyncMount(v){v.onclick=v.onchange=v.oninput=v.onpaste=null;
+ if(!me||me.r!='admin'){v.innerHTML='<div class="pnl">Halaman ini khusus Super Admin.</div>';return}
  const C=cpsCfg();let TB=[],ITEMS=[],SEL=new Set(),PH='',PT='';
  const cloudOn=()=>{try{return!!(CL&&CL.on&&CL.url&&CL.key)}catch(e){return false}};
- v.innerHTML=`<div class="np row"><div style="flex:1"><h2 style="margin:0">Master CP &amp; ATP</h2></div></div>${cpTabs()}
- <div class="pnl" id="cpsx"></div>
+ v.innerHTML=`<div class="pnl" id="cpsx"></div>
  <div class="pnl"><b>🔄 Sinkron CP &amp; ATP</b><div><small>Format yang dibaca otomatis: tabel Excel (.xlsx/.xls, tiap sheet satu tabel, sel gabungan didukung), CSV/TSV (pemisah koma, titik koma, tab, atau |), tabel Markdown, tabel HTML (termasuk salinan dari Word/Excel/web), JSON, dan teks berlabel (“Capaian Pembelajaran: …” / “Alur Tujuan Pembelajaran: …”). Kolom <b>CP = Capaian Pembelajaran</b> dan <b>ATP = Alur Tujuan Pembelajaran</b> dikenali dari judul kolom, atau dari isi kolom bila tidak ada judul.</small></div>
  <details><summary>Ambil dari alamat (opsional)</summary><div><small>Sumber contoh: halaman <b>Inspirasi ATP</b> Kemendikdasmen. Halaman itu memuat datanya lewat JavaScript, sehingga yang dibaca adalah <b>alamat data (endpoint)</b>: buka <a href="${CPS_SITE}" target="_blank" rel="noopener">halaman sumber ↗</a>, tekan F12 → tab Network → Fetch/XHR, pilih jenjang &amp; mapel lalu <b>Lihat ATP</b>, salin Request URL-nya. Tautan Google Sheets (akses “siapa saja yang memiliki link”) dan berkas .xlsx/.csv di GitHub juga bisa langsung ditempel. Bila browser menolak (CORS), isi Proxy CORS atau pakai tempel/unggah di bawah.</small></div>
  <div class="row" style="align-items:end"><label style="flex:3 1 320px">Alamat data (JSON / HTML / CSV / XLSX / Google Sheets)<input data-c="api" value="${esc(C.api||'')}" placeholder="https://…"></label><label style="flex:2 1 260px">Proxy CORS (opsional, pakai {url})<input data-c="proxy" value="${esc(C.proxy||'')}" placeholder="https://proxy-anda.example/?url={url}"></label></div>
  <div class="row"><button type="button" id="cpgo">🔄 Ambil &amp; pratinjau</button><a class="g" href="${CPS_SITE}" target="_blank" rel="noopener" style="padding:8px 12px">🔗 Buka halaman sumber</a></div></details>
  <div class="pnl"><b>📋 Tempel / unggah data</b><div><small>Salin tabel dari Word, Excel, Google Sheets, atau halaman web lalu tempel di sini (sel gabungan dan baris baru dalam sel tetap terbaca), atau unggah berkas.</small></div>
- <textarea id="cpta" rows="5" style="width:100%" placeholder="Tempel tabel (dengan baris judul kolom), JSON, Markdown, atau HTML di sini"></textarea><div class="row"><button type="button" class="g" id="cptb">📋 Baca data tempelan</button><label class="g" style="padding:8px 12px;cursor:pointer">📁 Unggah berkas<input type="file" id="cpfl" accept=".json,.csv,.tsv,.txt,.md,.html,.htm,.xlsx,.xls,.ods" hidden></label></div></div>
+ <textarea id="cpta" rows="5" style="width:100%" placeholder="Tempel tabel (dengan baris judul kolom), JSON, Markdown, atau HTML di sini"></textarea><div class="row"><button type="button" class="g" id="cptb">📋 Baca data tempelan</button><button type="button" class="g" id="cpup">📁 Unggah berkas</button><input type="file" id="cpfl" accept=".json,.csv,.tsv,.txt,.md,.html,.htm,.xlsx,.xls,.ods" hidden></div>
+ <div class="row" style="align-items:end"><label style="flex:3 1 320px">Atau dari link Google Drive / Docs / Sheets<input id="cplk" placeholder="https://drive.google.com/file/d/…/view"></label><button type="button" class="g" id="cplg">🔗 Ambil dari link</button></div>
+ <small>Berkas Drive harus dibagikan “Siapa saja yang memiliki link”. Google Sheets dan Docs paling andal; berkas .xlsx/.csv di Drive bisa ditolak browser (CORS), jika begitu unduh lalu pakai Unggah berkas, atau isi Proxy CORS.</small></div>
  <div class="row" style="align-items:end"><label>Mapel bawaan (jika sumber tanpa kolom mapel)<input data-c="dm" value="${esc(C.dm||'')}"></label><label>Fase bawaan<select data-c="df"><option value="">(ikuti sumber)</option>${['Fase A','Fase B','Fase C','Fase D','Fase E','Fase F'].map(x=>`<option ${C.df==x?'selected':''}>${x}</option>`).join('')}</select></label></div>
  <div class="row"><label><span><input type="checkbox" data-c="gr" ${C.gr===0?'':'checked'} style="width:auto"> Gabungkan baris dengan CP yang sama menjadi satu ATP bernomor</span></label><label><span><input type="checkbox" data-c="fd" ${C.fd===0?'':'checked'} style="width:auto"> Isi sel kosong (CP / mapel / fase / kelas) dari baris di atasnya</span></label></div>
  <div class="row"><label><span><input type="checkbox" data-c="upd" ${C.upd?'checked':''} style="width:auto"> Perbarui ATP/Fase data yang sudah ada (jika berbeda)</span></label><label><span><input type="checkbox" data-c="auto" ${C.auto?'checked':''} style="width:auto"> Sinkron otomatis sekali sehari saat Super Admin masuk (butuh alamat data)</span></label></div>
  <div id="cpst">${C.err?`<div class="cvst er">⚠️ ${esc(C.err)}</div>`:''}</div></div>
  <div class="pnl" id="cpmp" hidden></div><div class="pnl" id="cppv" hidden></div>`;
- cpTabBind(v);
+
  const q=s=>v.querySelector(s),st=q('#cpst'),inf=t=>{st.innerHTML=t?`<div class="cvst">${t}</div>`:''},er=t=>{st.innerHTML=`<div class="cvst er">⚠️ ${esc(t)}</div>`};
  const stUI=()=>{const n=(DB.data.cpatp||[]).length,d=cpDupCount();q('#cpsx').innerHTML=`<b>☁️ Status antar perangkat</b><div class="cvst">${cloudOn()?'✅ Cloud aktif. Data Master CP &amp; ATP, alamat sumber, dan pemetaan kolom ikut tersinkron ke semua perangkat.':'⚠️ Cloud belum aktif, data hanya tersimpan di perangkat ini. Aktifkan di menu Server → Penyimpanan Cloud (isi Project URL &amp; anon key yang sama di semua perangkat).'}</div><small>${n} baris CP &amp; ATP di perangkat ini${d?' · <b>'+d+'</b> duplikat':''}${C.msg?' · '+esc(C.msg):''}</small><div class="row">${d?'<button class="g" type="button" id="cpdd">🧹 Rapikan duplikat</button>':''}${cloudOn()?'<button class="g" type="button" id="cpcs">☁️ Sinkronkan cloud sekarang</button>':''}<small id="cpcm"></small></div>`};
  const persist=()=>{C.maps=C.maps||{};TB.forEach(T=>{C.maps[T.sig]={...T.map}});cpsSet(C)};
@@ -4208,6 +4208,10 @@ function cpatpSyncP(v){v.onclick=v.onchange=v.oninput=v.onpaste=null;
   if(h&&/<table[\s>]/i.test(h)){e.preventDefault();e.target.value=(e.clipboardData.getData('text/plain')||'').slice(0,2000000);PH=h;PT=e.target.value;try{load(cpHtml(h),'Tabel dari clipboard dibaca (sel gabungan dan baris baru dalam sel dipertahankan).')}catch(x){er(x.message)}}};
  v.onclick=async e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.sw!==undefined){const T=TB[+b.dataset.sw];if(T){[T.map.cp,T.map.atp]=[T.map.atp,T.map.cp];T.src.cp=T.src.atp='manual';persist();mapUI();draw()}return}
+  if(b.id=='cpup'){q('#cpfl').click();return}
+  if(b.id=='cplg'){const u=(q('#cplk').value||'').trim();if(!/^https?:\/\//i.test(u))return er('Tempel link yang diawali https://');
+   b.disabled=true;inf('Mengambil dari link…');try{const r=await cpFetch({api:u,proxy:C.proxy});let T;try{T=r.bin?cpXlsx(r.bin):cpParse(r.txt)}catch(x){er(/^\s*<(!doctype|html)/i.test(r.txt||'')&&/google/i.test(r.txt||'')?'Google mengirim halaman masuk/akses, bukan data. Pastikan berkas dibagikan “Siapa saja yang memiliki link”.':x.message);return}
+    PH='';load(T,'Data dari link dibaca ('+T.reduce((a,x)=>a+x.rows.length,0)+' baris).')}catch(x){er(x.message)}finally{b.disabled=false}return}
   if(b.id=='cptb'){try{const ta=q('#cpta').value;load(PH&&ta===PT?cpHtml(PH):cpParse(ta),'Data tempelan dibaca.')}catch(x){er(x.message)}return}
   if(b.id=='cpgo'){if(!C.api)return er('Isi alamat data terlebih dahulu, atau gunakan tempel/unggah data.');if(!/^https?:\/\//i.test(C.api))return er('Alamat data harus diawali http:// atau https://');
    b.disabled=true;inf('Mengambil data…');try{const r=await cpFetch(C);let T;try{T=r.bin?cpXlsx(r.bin):cpParse(r.txt)}catch(x){st.innerHTML=`<div class="cvst er">⚠️ ${esc(x.message)}${r.txt?`<details><summary>Lihat awal respons (${esc(r.type)}, ${r.txt.length} karakter)</summary><pre style="white-space:pre-wrap;max-height:200px;overflow:auto">${esc(r.txt.slice(0,1500))}</pre></details>`:''}</div>`;return}
