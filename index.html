@@ -262,11 +262,11 @@ body.glass .dvbox{background:color-mix(in srgb,var(--card) var(--go,68%),transpa
 .dvpg canvas{width:100%;height:auto;display:block;margin:8px 0;border:1px solid var(--ln,#ccc);background:#fff}
 .dvl{max-height:40vh;overflow:auto;margin:8px 0}
 .dvbody,.dvc,.dvim{user-select:text;-webkit-user-select:text}
-.dvtb{position:sticky;top:0;z-index:6;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 4px;background:var(--card,#fff);border-bottom:1px solid var(--ln,#ccc)}
+.dvtb{position:sticky;top:0;z-index:6;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 6px;background:var(--card,#fff)!important;opacity:1;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-bottom:1px solid var(--ln,#ccc);box-shadow:0 3px 8px #0003;box-sizing:border-box;max-width:100%}.dvtb .dvq{background:var(--bg,#fff);color:var(--fg,#000)}
 .dvtb .dvq{flex:1 1 170px;min-width:120px;margin:0}.dvtb button{padding:5px 9px;margin:0}.dvtb button.on{outline:2px solid var(--c,#2563eb)}.dvtb select{width:auto;margin:0;max-width:190px}.dvn{font-size:12px;min-width:44px;text-align:center}.dvst{flex-basis:100%;opacity:.8}
 mark.dvmk{background:#fde047;color:#000;border-radius:2px;padding:0}mark.dvmk.cur{background:#fb923c;outline:2px solid #ea580c}
 .dvc{font-size:calc(1em*var(--dz,1))}.dvc .dvpre{font-size:calc(13px*var(--dz,1))}.dvc.dvnw .dvpre{white-space:pre;overflow-x:auto}
-.dvpdf{background:#8882;padding:8px 0}.dvpw{position:relative;margin:8px auto;background:#fff;box-shadow:0 1px 6px #0004;overflow:hidden}.dvpw canvas{display:block}.dvph{position:absolute;inset:0;display:grid;place-items:center;color:#999;font-size:13px}
+.dvpdf{background:#8882;padding:8px 0;overflow-x:auto;max-width:100%;box-sizing:border-box}.dvpw{position:relative;margin:8px auto;max-width:none;flex:none;background:#fff;box-shadow:0 1px 6px #0004;overflow:hidden}.dvpw canvas{display:block}.dvph{position:absolute;inset:0;display:grid;place-items:center;color:#999;font-size:13px}
 .dvtl{position:absolute;inset:0;overflow:hidden;line-height:1}.dvtl span,.dvtl br{color:transparent;position:absolute;white-space:pre;cursor:text;transform-origin:0 0}.dvtl ::selection{background:#2563eb55}.dvtl mark.dvmk{color:transparent}
 .dvim{overflow:auto;max-height:70vh;text-align:center;cursor:grab;background:#8883;border-radius:8px}.dvim.dg{cursor:grabbing}
 .dvtab{border-collapse:collapse;font-size:13px}.dvtab td,.dvtab th{border:1px solid var(--ln,#ccc);padding:3px 7px;white-space:pre-wrap;vertical-align:top}.dvtab th{background:#8882}
@@ -3750,7 +3750,7 @@ Object.assign(DVR,{
   const tcOf=async i=>TC[i]||(TC[i]=await(await doc.getPage(i)).getTextContent()),txt=tc=>tc.items.map(t=>t.str+(t.hasEOL?'\n':'')).join('');
   const layer=i=>{const w=PGS[i-1];if(!w)return Promise.resolve();return w._tl||(w._tl=(async()=>{const my=tok,pg=await doc.getPage(i),vp=pg.getViewport({scale:sc}),tc=await tcOf(i);if(my!=tok)return;w.style.width=vp.width+'px';w.style.height=vp.height+'px';const tl=document.createElement('div');tl.className='dvtl';tl.style.cssText='width:'+vp.width+'px;height:'+vp.height+'px;--scale-factor:'+vp.scale;w.appendChild(tl);try{await pdfjsLib.renderTextLayer({textContentSource:tc,container:tl,viewport:vp,textDivs:[]}).promise}catch(e){}})())},
   draw=i=>{const w=PGS[i-1];if(!w)return Promise.resolve();return w._cv||(w._cv=(async()=>{const my=tok,pg=await doc.getPage(i),vp=pg.getViewport({scale:sc}),dp=Math.min(2,window.devicePixelRatio||1),c=document.createElement('canvas');c.width=Math.floor(vp.width*dp);c.height=Math.floor(vp.height*dp);c.style.cssText='width:'+vp.width+'px;height:'+vp.height+'px';if(my!=tok)return;w.style.width=vp.width+'px';w.style.height=vp.height+'px';w.prepend(c);const ph=w.querySelector('.dvph');if(ph)ph.remove();await pg.render({canvasContext:c.getContext('2d'),viewport:vp,transform:dp!=1?[dp,0,0,dp,0,0]:null}).promise;await layer(i)})())},
-  build=async()=>{tok++;if(io)io.disconnect();root.innerHTML='';PGS.length=0;const p1=await doc.getPage(1),w0=p1.getViewport({scale:1}).width;sc=Math.max(280,(el.clientWidth||700)-24)/w0*zm;const vp=p1.getViewport({scale:sc});
+  build=async()=>{tok++;if(io)io.disconnect();root.innerHTML='';PGS.length=0;const p1=await doc.getPage(1),w0=p1.getViewport({scale:1}).width;sc=Math.max(240,Math.min(el.clientWidth||700,el.parentElement?el.parentElement.clientWidth||9999:9999)-44)/w0*zm;const vp=p1.getViewport({scale:sc});
    for(let i=1;i<=N;i++){const w=document.createElement('div');w.className='dvpw';w.dataset.p=i;w.style.cssText='width:'+vp.width+'px;height:'+vp.height+'px';w.innerHTML='<span class="dvph">Hal '+i+'</span>';root.appendChild(w);PGS.push(w)}
    io=new IntersectionObserver(es=>es.forEach(e=>{const p=+e.target.dataset.p;if(e.isIntersecting)draw(p);if(e.intersectionRatio>=.5){cur=p;pn.value=p}}),{threshold:[0,.5]});PGS.forEach(w=>io.observe(w));if(bar.q.value.trim())bar.run(true)},
   getText=async()=>{const r=[];for(let i=1;i<=N;i++){bar.say('Mengekstrak teks… '+i+'/'+N);r.push(txt(await tcOf(i)))}bar.say('');return r.join('\n\n')};
@@ -3762,7 +3762,7 @@ Object.assign(DVR,{
    before:async()=>{if(!prepP)prepP=(async()=>{for(let i=1;i<=N;i++){bar.say('Menyiapkan pencarian… '+i+'/'+N);await layer(i)}bar.say('')})();try{await prepP}finally{prepP=null}},
    act:async a=>{if(a=='fit'){zm=1;build()}else if(a=='ocr'){bar.say('Merender halaman '+cur+'…');await draw(cur);bar.say('');dvOcr(ocrBox,PGS[cur-1].querySelector('canvas'),'halaman '+cur)}}});
   const pn=bar.el.querySelector('.dvpn');bar.el.addEventListener('change',e=>{if(e.target==pn){const p=Math.min(N,Math.max(1,+pn.value||1));pn.value=p;if(PGS[p-1])PGS[p-1].scrollIntoView({block:'start'})}});
-  el.innerHTML='';el.appendChild(bar.el);el.appendChild(ocrBox);el.appendChild(root);await build();dvKey(el);
+  el.innerHTML='';el.appendChild(bar.el);el.appendChild(ocrBox);el.appendChild(root);await build();dvKey(el);let rw=el.clientWidth,rt;new ResizeObserver(()=>{if(Math.abs(el.clientWidth-rw)>24&&zm==1){clearTimeout(rt);rt=setTimeout(()=>{rw=el.clientWidth;build()},250)}}).observe(el);
   setTimeout(async()=>{try{const t=await getText();bar.stats(t);if(!t.trim())bar.say('⚠️ Tidak ada teks yang dapat dipilih (kemungkinan PDF hasil pindai). Gunakan tombol 🔤 OCR.')}catch(e){}},400)}
 });
 
