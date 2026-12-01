@@ -297,9 +297,9 @@ const $=s=>document.querySelector(s), K='mysapansa_db';
 const TAB=[['siswa','Siswa'],['guru','Guru'],['admin','Admin']];
 const L=(id,t)=>({id,t}), G=(t,c)=>({t,c});
 const TENTANG=G('Tentang',[L('profilsaya','Profil Saya'),L('profilguru','Profil Guru'),L('sapansa','SAPANSA'),L('sekolah','Sekolah')]);
-const IC=[[/^alat$/i,'🧰'],[/dash/i,'🏠'],[/absen/i,'🗓️'],[/ekstra/i,'⚽'],[/tugas|administrasi|nilai|penilaian/i,'📝'],[/7kaih/i,'🌟'],[/agenda|jadwal|jurnal|mata pelajaran/i,'📚'],[/permainan/i,'🎮'],[/atur/i,'⚙️'],[/tentang|profil|sekolah|sapansa/i,'ℹ️'],[/ajar|modul|bahan|media/i,'🤖'],[/keuangan|kas|infaq|adiwiyata/i,'💰'],[/umum/i,'📢'],[/pengguna/i,'👥'],[/database/i,'🗄️'],[/server/i,'🖥️'],[/masa depan|studi|kartu/i,'🎓'],[/data/i,'📂']],ICID={kalkulator:'🧮',kalender:'📅',dash:'🏠',users:'👥',mapel:'📘',m_siswa:'🎒',m_guru:'👩‍🏫',db:'💾',tugas:'📝',nilai:'🏅',khs:'🎓',absen:'✅',absenguru:'🧑‍🏫',rekab:'📊',jurnal:'📖',jadwal:'🕒',kaih:'🌟',tugasekskul:'⚽',nilaiekskul:'🥇',pesertaekskul:'🧑‍🤝‍🧑',modul:'📘',bahan:'📚',media:'🎬',keu:'💰',kas:'💵',adiwiyata:'🌱',infaq:'🤲',game:'🎮',pengumuman:'📢',tampilan:'🎨',soal:'🧾',umum:'⚙️',urutmenu:'↕️',ljk:'🖨️',kartu:'🪪',surat:'✉️',prestasi:'🏆',dokumen:'📁',ekskul:'🏅',cpatp:'🎯',cpatpsync:'🔄',ping:'📡',server:'🖥️',profilsaya:'🙋',profilguru:'👩‍🏫',sapansa:'🔗',sekolah:'🏫',koperasi:'🛒',koptagih:'💳'},
+const IC=[[/^alat$/i,'🧰'],[/dash/i,'🏠'],[/absen/i,'🗓️'],[/ekstra/i,'⚽'],[/tugas|administrasi|nilai|penilaian/i,'📝'],[/7kaih/i,'🌟'],[/agenda|jadwal|jurnal|mata pelajaran/i,'📚'],[/permainan/i,'🎮'],[/atur/i,'⚙️'],[/tentang|profil|sekolah|sapansa/i,'ℹ️'],[/ajar|modul|bahan|media/i,'🤖'],[/keuangan|kas|infaq|adiwiyata/i,'💰'],[/umum/i,'📢'],[/pengguna/i,'👥'],[/database/i,'🗄️'],[/server/i,'🖥️'],[/masa depan|studi|kartu/i,'🎓'],[/data/i,'📂']],ICID={kalkulator:'🧮',kalender:'📅',dash:'🏠',users:'👥',mapel:'📘',m_siswa:'🎒',m_guru:'👩‍🏫',db:'💾',tugas:'📝',nilai:'🏅',khs:'🎓',absen:'✅',absenguru:'🧑‍🏫',rekab:'📊',jurnal:'📖',jadwal:'🕒',kaih:'🌟',tugasekskul:'⚽',nilaiekskul:'🥇',pesertaekskul:'🧑‍🤝‍🧑',modul:'📘',bahan:'📚',media:'🎬',keu:'💰',kas:'💵',adiwiyata:'🌱',infaq:'🤲',game:'🎮',pengumuman:'📢',tampilan:'🎨',soal:'🧾',umum:'⚙️',urutmenu:'↕️',ljk:'🖨️',kartu:'🪪',surat:'✉️',prestasi:'🏆',dokumen:'📁',ekskul:'🏅',cpatp:'🎯',cpatpsync:'🔄',ping:'📡',server:'🖥️',profilsaya:'🙋',profilguru:'👩‍🏫',sapansa:'🔗',sekolah:'🏫',koperasi:'🛒',koptagih:'💳',perpus:'📚'},
 ic=(t,id)=>ICID[id]||(IC.find(x=>x[0].test(t))||[0,'📁'])[1];
-Object.assign(ICID,{cv_org:'🗂️',cv_opt:'⚡',cv_conv:'🔄',cv_edit:'✏️',cv_sec:'🔐',cv_ai:'🤖',cv_video:'🎬',cv_img:'🖼️',cv_util:'🧰',cv_arc:'🗄️',cv_view:'👁️',gamelaunch:'🕹️',cuaca:'⛅',berita:'📰',downloader:'📥',kupon:'🎟️'});IC.unshift([/^convert$/i,'🧾']);
+Object.assign(ICID,{cv_org:'🗂️',cv_opt:'⚡',cv_conv:'🔄',cv_edit:'✏️',cv_sec:'🔐',cv_ai:'🤖',cv_video:'🎬',cv_img:'🖼️',cv_util:'🧰',cv_arc:'🗄️',cv_view:'👁️',gamelaunch:'🕹️',cuaca:'⛅',berita:'📰',downloader:'📥',kupon:'🎟️'});IC.unshift([/^convert$/i,'🧾']);IC.unshift([/^sekolahku$/i,'🏫'],[/administrasi lainnya/i,'🗂️']);
 let FL={},UF='',KS='',KSM='',KKH='',KKL='',KD='',KK='',JK='',JB=[{a:4,m:15}],RM='',RK='siswa',PW=false,EI=null;
 const JENIS=['Ulangan Harian','Praktek','UTS/ASTS','UAS/ASAS'];
 const HAB=['Bangun Pagi','Beribadah','Berolahraga','Makan Sehat dan Bergizi','Gemar Belajar','Bermasyarakat','Tidur Cepat'];
@@ -315,28 +315,28 @@ const CVMENU=G('Convert',[L('cv_org','Organize PDF'),L('cv_opt','Optimize PDF'),
 const M={
 siswa:[L('dash','Dashboard'),
  G('Masa Depanku',[L('absen','Absensiku'),L('tugas','Tugasku'),L('tugasekskul','Tugas Ekstrakurikuler'),L('khs','Perkembanganku / Kartu Hasil Studi')]),
- L('kaih','7KAIH (7 Kebiasaan Anak Indonesia Hebat)'),L('koptagih','Koperasiku (Tagihan)'),
+ L('kaih','7KAIH (7 Kebiasaan Anak Indonesia Hebat)'),G('Sekolahku',[L('perpus','Perpustakaan'),L('koptagih','Koperasiku (Tagihan)')]),
  G('Agendaku',[L('jadwal','Jadwal Pelajaran'),L('jurnal','Agenda Jurnal Kelas'),L('mapel','Mata Pelajaran Dipelajari')]),
  L('game','Permainan Edukasi'),G('Alat',[L('kalkulator','Kalkulator'),L('kalender','Kalender'),L('gamelaunch','Game Launcher'),L('cuaca','Cuaca'),L('berita','Berita'),L('media','Pemutar Media'),L('downloader','Unduhan'),L('kupon','Kupon')]),CVMENU,G('Pengaturan',[L('umum','Pengaturan Umum')]),TENTANG],
 guru:[L('dash','Dashboard'),
  G('Administrasiku',[G('Tugas & Penilaian',[L('tugas','Tugas Kelas'),L('nilai','Penilaian Kelas'),L('khs','Kartu Hasil Studi')])]),
  G('Absensiku',[L('absen','Absensi Kelasku'),L('absenguru','Absensi Guruku'),L('rekab','Rekap Absensi')]),
  G('Agenda Kelasku',[L('jurnal','Jurnal Kelas'),L('jadwal','Jadwal Kelas')]),
- L('kaih','7KAIH Kelasku'),
+ G('Administrasi Lainnya',[L('keu','Keuangan Kelas'),L('kaih','7KAIH Kelasku')]),
  G('Ekstrakurikuler',[L('tugasekskul','Tugas Ekstrakurikuler'),L('nilaiekskul','Penilaian Ekstrakurikuler'),L('pesertaekskul','Peserta Ekstrakurikuler')]),
  G('Perangkat Ajarku Terintegrasi AI',[L('soal','Soal Ujian'),L('ljk','Lembar Jawab & Scan AI'),L('modul','Modul Ajar'),L('bahan','Bahan Ajar'),L('media','Media Ajar')]),
- L('keu','Keuangan Kelas'),L('kartu','Cetak Kartu'),L('surat','Surat'),
- L('game','Permainan Edukasi'),L('pengumuman','Pengumuman'),G('Alat',[L('kalkulator','Kalkulator'),L('kalender','Kalender'),L('gamelaunch','Game Launcher'),L('cuaca','Cuaca'),L('berita','Berita'),L('media','Pemutar Media'),L('downloader','Unduhan'),L('kupon','Kupon')]),CVMENU,G('Pengaturan',[L('umum','Pengaturan Umum'),L('tampilan','Tampilan')]),TENTANG],
+ G('Sekolahku',[L('perpus','Perpustakaan'),L('pengumuman','Pengumuman'),L('surat','Surat'),L('kartu','Cetak Kartu')]),
+ L('game','Permainan Edukasi'),G('Alat',[L('kalkulator','Kalkulator'),L('kalender','Kalender'),L('gamelaunch','Game Launcher'),L('cuaca','Cuaca'),L('berita','Berita'),L('media','Pemutar Media'),L('downloader','Unduhan'),L('kupon','Kupon')]),CVMENU,G('Pengaturan',[L('umum','Pengaturan Umum'),L('tampilan','Tampilan')]),TENTANG],
 admin:[L('dash','Dashboard'),
  G('Master Database',[L('users','Manajemen Pengguna'),L('m_siswa','Master Siswa'),L('m_guru','Master Guru'),L('mapel','Master Mata Pelajaran'),L('cpatp','Master CP & ATP'),L('ekskul','Master Ekstrakurikuler'),L('prestasi','Master Prestasi'),L('game','Master Permainan'),L('dokumen','Master Dokumen'),L('db','DataBase IE')]),
  G('Administrasi',[L('tugas','Tugas'),L('nilai','Penilaian'),L('khs','Kartu Hasil Studi')]),
  G('Absensi',[L('absen','Absensi Siswa'),L('absenguru','Absensi Guru'),L('rekab','Rekap Absensi')]),
- G('Agenda',[L('jurnal','Jurnal Kelas'),L('jadwal','Jadwal')]),L('kaih','7KAIH'),
+ G('Agenda',[L('jurnal','Jurnal Kelas'),L('jadwal','Jadwal')]),G('Administrasi Lainnya',[L('keu','Keuangan Kelas'),L('kaih','7KAIH')]),
  G('Ekstrakurikuler',[L('tugasekskul','Tugas Ekstrakurikuler'),L('nilaiekskul','Penilaian Ekstrakurikuler'),L('pesertaekskul','Peserta Ekstrakurikuler')]),
  G('Perangkat Ajar AI',[L('soal','Soal Ujian'),L('ljk','Lembar Jawab & Scan AI'),L('modul','Modul Ajar'),L('bahan','Bahan Ajar'),L('media','Media Ajar')]),
- L('keu','Keuangan Kelas'),L('kartu','Cetak Kartu'),L('surat','Surat'),
- L('koperasi','Koperasi'),L('pengumuman','Pengumuman'),G('Alat',[L('kalkulator','Kalkulator'),L('kalender','Kalender'),L('gamelaunch','Game Launcher'),L('cuaca','Cuaca'),L('berita','Berita'),L('media','Pemutar Media'),L('downloader','Unduhan'),L('kupon','Kupon')]),CVMENU,G('Pengaturan',[L('umum','Pengaturan Umum'),L('tampilan','Tampilan'),L('server','Server')]),TENTANG],
-koperasi:[L('dash','Dashboard'),L('koperasi','Koperasi'),G('Alat',[L('kalkulator','Kalkulator'),L('kalender','Kalender'),L('gamelaunch','Game Launcher'),L('cuaca','Cuaca'),L('berita','Berita'),L('media','Pemutar Media'),L('downloader','Unduhan'),L('kupon','Kupon')]),CVMENU,G('Pengaturan',[L('umum','Pengaturan Umum')]),TENTANG]};
+ G('Sekolahku',[L('perpus','Perpustakaan'),L('koperasi','Koperasi'),L('pengumuman','Pengumuman'),L('surat','Surat'),L('kartu','Cetak Kartu')]),
+ G('Alat',[L('kalkulator','Kalkulator'),L('kalender','Kalender'),L('gamelaunch','Game Launcher'),L('cuaca','Cuaca'),L('berita','Berita'),L('media','Pemutar Media'),L('downloader','Unduhan'),L('kupon','Kupon')]),CVMENU,G('Pengaturan',[L('umum','Pengaturan Umum'),L('tampilan','Tampilan'),L('server','Server')]),TENTANG],
+koperasi:[L('dash','Dashboard'),G('Sekolahku',[L('perpus','Perpustakaan'),L('koperasi','Koperasi')]),G('Alat',[L('kalkulator','Kalkulator'),L('kalender','Kalender'),L('gamelaunch','Game Launcher'),L('cuaca','Cuaca'),L('berita','Berita'),L('media','Pemutar Media'),L('downloader','Unduhan'),L('kupon','Kupon')]),CVMENU,G('Pengaturan',[L('umum','Pengaturan Umum')]),TENTANG]};
 const AB=['Tanggal','Nama','Status','Keterangan'],NOFORM={nilai:['Sumber']},
 COL={bahan:['Judul','Mapel','Kelas','Link','Bagikan','Pemilik'],media:['Judul','Mapel','Kelas','Link','Bagikan','Pemilik'],modul:['Judul','Mapel','Kelas','Fase','Alokasi','Pemilik'],soal:['Judul','Kelas','Mapel','Tanggal','Menit','Jumlah Soal','Pemilik'],surat:['Tanggal','Jenis','Nomor','Hal','Kepada','Lampiran','Pemilik'],prestasi:['Kelas','Nama','Prestasi','Tingkat','Tahun','Keterangan'],absen:['Tanggal','Kelas','Nama','Status','Poin','Keterangan'],absenguru:['Tanggal','Nama','Jenis','Status','Jam','Keterangan','Lokasi'],tugasekskul:['Kelas','Ekskul','Pertemuan','Judul','Tenggat','Metode','Status'],nilaiekskul:['Kelas','Nama','Ekskul','Nilai','Catatan'],pesertaekskul:['Ekskul','Kelas','Nama'],ekskul:['Ekstrakurikuler','Pembina'],tugas:['Kelas','Mapel','Pertemuan','Judul','Kategori','Semester','Tenggat','Lampiran','Status'],cpatp:['Mapel','CP','ATP'],nilai:['Nama','Tugas','Jenis','Mapel','Nilai','Sumber'],
  kaih:['Tanggal','Kelas','Nama',...HAB],jadwal:['Hari','Jam','Mapel','Guru'],mapel:['Kode','Mapel'],
@@ -426,7 +426,7 @@ function aclSel(s){const t=s.dataset.aclT||aclType(s);if(!t)return;s.dataset.acl
  if(A.length==1){if(s.disabled&&s.options.length==1&&s.options[0].value==A[0])return;const prev=s.value;s.innerHTML='<option>'+esc(A[0])+'</option>';s.value=A[0];if(prev!==A[0])s.dispatchEvent(new Event('change',{bubbles:true}));s.disabled=true;s.title='🔒 Terkunci sesuai akun Anda';return}
  [...s.options].forEach(o=>{if(!ACL_BLANK(o)&&!A.includes(o.value))o.remove()})}
 const ACL_OK=/cetak|print|pdf|docx|xlsx|csv|json|tampilkan|lihat|cari|filter|kembali|menu utama|unduh|download|buka link|rekap|dashboard|ekspor|export/i;
-const aclRO=()=>!!me&&me.r=='guru'&&['kep','pnj','tkn'].includes(aclKat(me))&&!['absenguru','umum','profilsaya'].includes(cur)&&!/^cv_/.test(cur);
+const aclRO=()=>!!me&&me.r=='guru'&&['kep','pnj','tkn'].includes(aclKat(me))&&!['absenguru','umum','profilsaya','perpus'].includes(cur)&&!/^cv_/.test(cur);
 function aclToast(t){let d=$('#acltoast');if(!d){d=document.createElement('div');d.id='acltoast';d.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#92400e;color:#fff;padding:10px 16px;border-radius:10px;z-index:99999;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.3)';document.body.appendChild(d)}d.textContent=t;d.style.display='block';clearTimeout(d._t);d._t=setTimeout(()=>d.style.display='none',2500)}
 document.addEventListener('click',e=>{if(!aclRO())return;const t=e.target.closest&&e.target.closest('#view button,#view [data-d],#view [data-a],#view [data-k],#view .bl');if(!t)return;const a=t.dataset.a;if(a=='dw'||a=='pr')return;if(t.tagName=='BUTTON'&&!t.dataset.d&&!a&&!t.dataset.k&&ACL_OK.test((t.textContent||'')+' '+(t.id||'')))return;e.preventDefault();e.stopImmediatePropagation();aclToast('🔒 Akun Anda hanya dapat melihat data pada menu ini.')},true);
 let _aclO=null;
@@ -467,14 +467,14 @@ function rkBln(k){const el=$('#rkb');if(!el)return;if($('#ra1').value!='Bulan in
   const L=aclLock();if(!g&&me.r=='guru'&&L&&L.siswa)nm=nm.filter(x=>L.siswa.includes(x));
   const idx={};rows.forEach(r=>{const key=r.Nama+'|'+r.Tanggal;if(g&&idx[key]&&r.Jenis!='Berangkat')return;idx[key]=r.Status});
   const ab=s=>({Hadir:'H',Sakit:'S',Izin:'I',Alpa:'A',Alfa:'A'}[s]||(s?String(s)[0].toUpperCase():''));
-  const days=[...Array(n).keys()].map(i=>i+1),sun=d=>new Date(Date.UTC(y,m-1,d)).getUTCDay()==0,dd=d=>ym+'-'+String(d).padStart(2,'0');
+  const days=[...Array(n).keys()].map(i=>i+1),sun=d=>new Date(Date.UTC(y,m-1,d)).getUTCDay()==0||!!isLibur(ym+'-'+String(d).padStart(2,'0')),dd=d=>ym+'-'+String(d).padStart(2,'0');
   const data=nm.map(x=>{const u=DB.users.find(z=>z.n==x&&z.r==(g?'guru':'siswa')),c={H:0,S:0,I:0,A:0},cells=days.map(d=>{const a=ab(idx[x+'|'+dd(d)]);if(c[a]!==undefined)c[a]++;return a});const t=c.H+c.S+c.I+c.A;return{x,k:u?u.k||'':'',cells,c,p:t?Math.round(c.H/t*100)+'%':'-'}});
   const head=`<tr><th>No</th><th>Nama</th>${g?'':'<th>Kelas</th>'}${days.map(d=>`<th${sun(d)?' style="background:#e5e7eb"':''}>${d}</th>`).join('')}<th>H</th><th>S</th><th>I</th><th>A</th><th>%H</th></tr>`;
   const body=data.map((r,i)=>`<tr><td>${i+1}</td><td style="text-align:left;white-space:nowrap">${esc(r.x)}</td>${g?'':`<td>${esc(r.k)}</td>`}${r.cells.map((a,j)=>`<td${sun(j+1)?' style="background:#e5e7eb"':''}>${a}</td>`).join('')}<td>${r.c.H}</td><td>${r.c.S}</td><td>${r.c.I}</td><td>${r.c.A}</td><td>${r.p}</td></tr>`).join('')||`<tr><td colspan="${days.length+(g?7:8)}">Belum ada data.</td></tr>`;
   return{ym,y,m,n,kl,tbl:`<table style="font-size:12px;text-align:center">${head}${body}</table>`}};
  const draw=()=>{$('#rbt').innerHTML=build().tbl;el.dataset.m=$('#rbm').value};draw();$('#rbm').onchange=draw;
  $('#rbp').onclick=()=>{const b=build(),jd=`REKAP ABSENSI ${g?'GURU':'SISWA'} BULAN ${BLN[b.m-1].toUpperCase()} ${b.y}`;
-  openPrint(`<style>td,th{padding:2px 3px!important;font-size:8pt;text-align:center}td:nth-child(2){text-align:left}</style>${kop()}<h3 style="text-align:center;margin:8px 0">${jd}</h3>${b.kl?`<p style="margin:0 0 6px">Kelas: <b>${esc(b.kl)}</b></p>`:''}${b.tbl}<p style="font-size:9pt">Keterangan: H = Hadir, S = Sakit, I = Izin, A = Alpa. Kolom abu-abu = hari Minggu. Dicetak ${esc(SD())}.</p>`,jd,{or:'l'})}}
+  openPrint(`<style>td,th{padding:2px 3px!important;font-size:8pt;text-align:center}td:nth-child(2){text-align:left}</style>${kop()}<h3 style="text-align:center;margin:8px 0">${jd}</h3>${b.kl?`<p style="margin:0 0 6px">Kelas: <b>${esc(b.kl)}</b></p>`:''}${b.tbl}<p style="font-size:9pt">Keterangan: H = Hadir, S = Sakit, I = Izin, A = Alpa. Kolom abu-abu = hari Minggu / hari libur (tersinkron dari Kalender). Dicetak ${esc(SD())}.</p>`,jd,{or:'l'})}}
 
 function nav(){
  const h=(a,d)=>a.map(i=>i.c?`<details ${d?'':'open'}><summary>${ic(i.t)} <span class="tx">${esc(trl(i.t))}</span></summary>${h(i.c,1)}</details>`:`<a href="#" data-id="${i.id}">${ic(i.t,i.id)} <span class="tx">${esc(trl(i.t))}</span></a>`).join('');
@@ -482,9 +482,9 @@ function nav(){
  $('#side').onclick=e=>{const a=e.target.closest('a');if(a){e.preventDefault();go(a.dataset.id);side.classList.remove('open')}};}
 function title(id,a=M[me.r]){for(const i of a){if(i.id==id)return i.t;if(i.c){const t=title(id,i.c);if(t)return t}}}
 function cleanDB(){try{if(!DB||typeof DB!='object')return;hapusContoh(DB);if(Array.isArray(DB.users))DB.users=DB.users.filter(x=>x&&typeof x=='object');if(DB.data&&typeof DB.data=='object')Object.keys(DB.data).forEach(k=>{const v=DB.data[k];if(Array.isArray(v)&&v.some(x=>x==null||typeof x!='object'))DB.data[k]=v.filter(x=>x&&typeof x=='object')})}catch(e){console.error('cleanDB',e)}}
-function go(id){cleanDB();try{kopStop()}catch(e){}try{cvStop()}catch(e){}if(aclBlock(id)){alert('Akun Anda tidak memiliki akses ke menu ini.');id='dash'}cur=id;logA('Akses Menu',title(id)||id,'Membuka halaman '+(title(id)||id));document.querySelectorAll('#side a').forEach(a=>a.classList.toggle('on',a.dataset.id==id));
+function go(id){cleanDB();liburMig();try{kopStop()}catch(e){}try{cvStop()}catch(e){}if(aclBlock(id)){alert('Akun Anda tidak memiliki akses ke menu ini.');id='dash'}cur=id;logA('Akses Menu',title(id)||id,'Membuka halaman '+(title(id)||id));document.querySelectorAll('#side a').forEach(a=>a.classList.toggle('on',a.dataset.id==id));
  const t=title(id)||'';$('#ttl').textContent=t;const v=$('#view');
- const P={...CVP,kalkulator:kalkulatorP,kalender:kalenderP,gamelaunch:gameLaunchP,cuaca:cuacaP,berita:beritaP,media:mediaP,downloader:downloaderP,kupon:kuponP,koperasi:koperasiP,koptagih:koptagihP,pesertaekskul:pesertaP,dash,profilsaya:profilP,profilguru:pgP,sapansa:sapP,sekolah:skP,users,db:dbp,server,tampilan:setp,nilai:nilaiP,jadwal:jadwalP,ping,khs,rekab:rekap,m_siswa:v=>masterP(v,'siswa'),m_guru:v=>masterP(v,'guru'),ljk:ljkP,kartu:kartuP,dokumen:dokP,mapel:v=>me.r=='siswa'?mapelS(v):mcrud(v,MC.mapel),cpatp:v=>mcrud(v,MC.cpatp),cpatpsync:v=>{TBS.cpatp='🔄 Sinkron CP & ATP';go('cpatp')},ekskul:v=>mcrud(v,MC.ekskul),prestasi:v=>mcrud(v,MC.prestasi),game:gameP,umum:umumP,urutmenu:urutP,keu:v=>keuP(v,'Semua'),kas:v=>keuP(v,'Kas'),infaq:v=>keuP(v,'Infaq'),adiwiyata:v=>keuP(v,'Adiwiyata')};syncKep();P[id]?P[id](v):INFO[id]?infoP(v,id):table(v,id,t);aclApply(v)}
+ const P={...CVP,kalkulator:kalkulatorP,kalender:kalenderP,gamelaunch:gameLaunchP,cuaca:cuacaP,berita:beritaP,media:mediaP,downloader:downloaderP,kupon:kuponP,koperasi:koperasiP,koptagih:koptagihP,perpus:perpusP,pesertaekskul:pesertaP,dash,profilsaya:profilP,profilguru:pgP,sapansa:sapP,sekolah:skP,users,db:dbp,server,tampilan:setp,nilai:nilaiP,jadwal:jadwalP,ping,khs,rekab:rekap,m_siswa:v=>masterP(v,'siswa'),m_guru:v=>masterP(v,'guru'),ljk:ljkP,kartu:kartuP,dokumen:dokP,mapel:v=>me.r=='siswa'?mapelS(v):mcrud(v,MC.mapel),cpatp:v=>mcrud(v,MC.cpatp),cpatpsync:v=>{TBS.cpatp='🔄 Sinkron CP & ATP';go('cpatp')},ekskul:v=>mcrud(v,MC.ekskul),prestasi:v=>mcrud(v,MC.prestasi),game:gameP,umum:umumP,urutmenu:urutP,keu:v=>keuP(v,'Semua'),kas:v=>keuP(v,'Kas'),infaq:v=>keuP(v,'Infaq'),adiwiyata:v=>keuP(v,'Adiwiyata')};syncKep();P[id]?P[id](v):INFO[id]?infoP(v,id):table(v,id,t);aclApply(v)}
 
 function dashS(v){
  const n=k=>(DB.data[k]||[]).length,ks=Object.keys(DB.data),mx=Math.max(1,...ks.map(n));
@@ -660,9 +660,9 @@ function inP(d,p){if(!d)return false;if(!p||p=='Semua')return true;const t=SD(),
  if(p=='Minggu ini'){const x=new Date(t+'T00:00:00Z'),a=new Date(x);a.setUTCDate(x.getUTCDate()-(x.getUTCDay()+6)%7);const b=new Date(a);b.setUTCDate(a.getUTCDate()+6);return d>=a.toISOString().slice(0,10)&&d<=b.toISOString().slice(0,10)}
  if(p=='Semester ini')return m>=7?(d>=y+'-07-01'&&d<=y+'-12-31'):(d>=y+'-01-01'&&d<=y+'-06-30');
  const ay=m>=7?y:y-1;return d>=ay+'-07-01'&&d<=(ay+1)+'-06-30'}
-function dts(d0s,rg,hb,es){const d0=new Date(d0s+'T00:00:00Z'),lib=(DB.data.libur||[]).map(x=>x.Tanggal),ds=[];
+function dts(d0s,rg,hb,es){const d0=new Date(d0s+'T00:00:00Z'),ds=[];
  const end=rg=='hari'?d0:rg=='minggu'?new Date(d0.getTime()+6*864e5):rg=='bulan'?new Date(Date.UTC(d0.getUTCFullYear(),d0.getUTCMonth()+1,0)):(es?new Date(es+'T00:00:00Z'):d0);
- for(const d=new Date(d0);d<=end;d.setUTCDate(d.getUTCDate()+1)){const w=d.getUTCDay(),iso=d.toISOString().slice(0,10);if(w&&w<=hb&&!lib.includes(iso))ds.push(iso)}return ds}
+ for(const d=new Date(d0);d<=end;d.setUTCDate(d.getUTCDate()+1)){const w=d.getUTCDay(),iso=d.toISOString().slice(0,10);if(w&&w<=hb&&!isLibur(iso))ds.push(iso)}return ds}
 const hv=(a,b,c,d)=>{const r=x=>x*Math.PI/180,h=Math.sin(r(c-a)/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(r(d-b)/2)**2;return 12742000*Math.asin(Math.sqrt(h))};
 const opt=(a,s)=>a.map(x=>`<option ${x==s?'selected':''}>${esc(x)}</option>`).join(''),MPL=()=>(DB.data.mapel||[]).map(r=>r.Mapel).filter(x=>x),KL2=()=>KLS().filter(x=>x!='Semua Kelas');
 const kNow=n=>((DB.users.find(u=>u.n==n&&u.r=='siswa')||{}).k)||'',kEff=r=>r.Kelas||kNow(r.Nama);
@@ -674,7 +674,7 @@ const GUIDE=`<div class="pnl np" id="gd"><b style="color:#dc2626">⚠️ Panduan
 const sBn=(el,t,sub,k)=>{if(!el)return;const c={ok:['#16a34a','#dcfce7','#14532d'],info:['#2563eb','#dbeafe','#1e3a8a'],err:['#dc2626','#fee2e2','#7f1d1d']}[k||'ok'];el.innerHTML=`<div style="border:2px solid ${c[0]};background:${c[1]};color:${c[2]};border-radius:12px;padding:12px 14px;margin:8px 0;font-size:17px;font-weight:700">${esc(t)}${sub?`<div style="font-size:14px;font-weight:500">${esc(sub)}</div>`:''}</div>`;clearTimeout(el._t);el._t=setTimeout(()=>{el.innerHTML=''},k=='ok'?6000:4000)};
 const beep2=()=>{try{const A=new(window.AudioContext||window.webkitAudioContext)(),o=A.createOscillator();o.frequency.value=880;o.connect(A.destination);o.start();setTimeout(()=>{o.stop();A.close()},120)}catch(e){}try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}};
 function AF(k){const g=k=='guru',adm=me.r=='admin',quick=g?adm:me.r!='siswa',kl=KLS();
- const q=quick?`<div class="pnl np"><b>⚡ Absen Cepat Otomatis ${g?'Guru':'Kelas'}</b> <small>(${g?'Super Admin':'Super Admin / Guru'}; hari libur dan bukan hari sekolah dilewati)</small>
+ const q=quick?`<div class="pnl np"><b>⚡ Absen Cepat Otomatis ${g?'Guru':'Kelas'}</b> <small>(${g?'Super Admin':'Super Admin / Guru'}; hari libur dan bukan hari sekolah dilewati)</small>${liburInfoHtml()}
  <div class="row"><label>Tanggal<input type="date" id="ad" value="${SD()}"></label>${g?'':`<label>Kelas<select id="ak">${opt(kl)}</select></label>`}<label>Mode<select id="am"><option value="all">Semua Hadir</option><option value="rand">Random</option></select></label><label>Rentang Waktu<select id="ar"><option value="hari">1 Hari (tanggal terpilih)</option><option value="minggu">1 Minggu</option><option value="bulan">1 Bulan</option><option value="rentang">Rentang tanggal</option></select></label><label>Sampai tanggal (rentang)<input type="date" id="ae"></label><label>Hari Sekolah<select id="hb"><option value="6">Senin - Sabtu</option><option value="5">Senin - Jumat</option></select></label><label>Hadir % (Random)<input type="number" id="ap" min="0" max="100" value="90"></label><label>Keterangan<input id="aket" maxlength="100" value="Presensi Otomatis"></label></div>
  <label><span><input type="checkbox" id="atm"> Timpa data absensi yang sudah ada pada tanggal tersebut (data dengan poin pelanggaran/foto bukti selalu dilindungi)</span></label><div class="row"><button id="ag" type="button">⚡ Set Presensi Otomatis</button><button class="g" id="alb" type="button">🏖️ Hari Libur</button></div></div>`:'';
  const c=(quick||(g&&me.r=='guru'))?`<div class="pnl np"><b>🔳 Absensi Kamera (Scan QR ${g?'Kartu Guru':'Kartu Siswa'})</b><p><small>Arahkan kamera ke QR berisi ${g?'NIP':'NIS/NISN'}. Presensi Hadir tersimpan otomatis${g?' (scan pertama = Berangkat, scan berikutnya setelah 30 menit = Pulang)':''}. Jika kamera tidak bisa dibuka, pakai tombol Foto QR atau ketik manual.</small></p>
@@ -716,7 +716,7 @@ function absenBind(v,after,k){const g=k=='guru',rows=DB.data[g?'absenguru':'abse
     const st=m=='all'||Math.random()*100<p?'Hadir':['Sakit','Izin','Alpa'][Math.floor(Math.random()*3)],kt=z('aket').value||'Presensi Otomatis';
     rows.push(g?{Tanggal:d,Nama:u.n,Jenis:'Berangkat',Status:st,Jam:'',Keterangan:kt,Lokasi:''}:{Tanggal:d,Kelas:u.k||'',Nama:u.n,Status:st,Poin:0,Keterangan:kt});n++}));
    save();after();alert(n+' data absensi dibuat'+(sk?', '+sk+' dilewati (sudah ada).':'.'))};
-  z('alb').onclick=()=>{const d=z('ad').value;if(!d)return alert('Pilih tanggal.');const kt=prompt('Keterangan hari libur untuk '+d+':','Libur');if(kt===null)return;(DB.data.libur=DB.data.libur||[]).push({Tanggal:d,Ket:kt});save();alert('Tanggal '+d+' ditandai libur. Absen otomatis akan melewatinya.')};
+  z('alb').onclick=()=>{const d=z('ad').value;if(!d)return alert('Pilih tanggal.');const kt=prompt('Keterangan hari libur untuk '+d+':','Libur');if(kt===null)return;(DB.data.kaldik=DB.data.kaldik||[]).push({Tanggal:d,Sampai:'',Kegiatan:kt.trim()||'Libur',Jenis:'Libur'});save();alert('Tanggal '+d+' ditandai libur dan tersimpan di Kalender. Absen otomatis akan melewatinya.')};
   }
   if(z('aq')){const role=g?'guru':'siswa',vd=z('av'),out=z('aqr'),lg=z('aql');let st=null,on=false,devs=[],di=-1,saved=0,last='',lt=0,det=null,jqF=false;
    if(window.__aqm){out.textContent=window.__aqm.t;out.style.color=window.__aqm.c;lg.innerHTML=window.__aqm.l;z('aqb').innerHTML=window.__aqm.b||'';setTimeout(()=>{const e=z('aqb');if(e)e.innerHTML=''},5000);window.__aqm=null}
@@ -1260,7 +1260,7 @@ setInterval(()=>{if(me)beat(title(cur))},15000);
 function PF(){try{return JSON.parse(localStorage.getItem('mysapansa_pref'))||{}}catch(e){return{}}}
 function SPF(o){try{localStorage.setItem('mysapansa_pref',JSON.stringify(o))}catch(e){}}
 function applyPref(){const p=PF(),h=document.documentElement;h.dataset.mode=p.mode||DB.set.mode||'auto';const b=document.body.classList;b.toggle('icons',p.menu=='icon');b.toggle('myou',!!(p.myou||DB.set.myou));b.toggle('glass',!!(p.glass||DB.set.glass));const ms=DB.set.myouStr??10;h.style.setProperty('--my',ms+'%');h.style.setProperty('--my2',(ms*.7)+'%');h.style.setProperty('--gb',(DB.set.glassBlur??10)+'px');h.style.setProperty('--go',(DB.set.glassOp??68)+'%')}
-const TRL={Dashboard:'Dashboard','Masa Depanku':'My Future',Absensiku:'My Attendance',Tugasku:'My Tasks','Tugas Kelas':'Class Tasks','Penilaian Kelas':'Class Grades','Kartu Hasil Studi':'Report Card',Agendaku:'My Agenda','Jadwal Pelajaran':'Timetable','Jadwal Kelas':'Class Timetable','Jurnal Kelas':'Class Journal','Permainan Edukasi':'Educational Games',Pengumuman:'Announcements',Pengaturan:'Settings','Pengaturan Umum':'General Settings',Tampilan:'Appearance',Tentang:'About','Profil Saya':'My Profile','Soal Ujian':'Exam Questions','Modul Ajar':'Teaching Modules','Bahan Ajar':'Teaching Materials','Media Ajar':'Teaching Media','Cetak Kartu':'Print Cards',Surat:'Letters','Keuangan Kelas':'Class Finance','Master Database':'Master Database','Manajemen Pengguna':'User Management',Server:'Server','Urutkan Menu':'Sort Menu','Ping Jaringan':'Network Ping',Ekstrakurikuler:'Extracurricular','Absensi Kelasku':'Class Attendance','Rekap Absensi':'Attendance Recap'};
+const TRL={Sekolahku:'My School',Perpustakaan:'Library','Administrasi Lainnya':'Other Administration',Dashboard:'Dashboard','Masa Depanku':'My Future',Absensiku:'My Attendance',Tugasku:'My Tasks','Tugas Kelas':'Class Tasks','Penilaian Kelas':'Class Grades','Kartu Hasil Studi':'Report Card',Agendaku:'My Agenda','Jadwal Pelajaran':'Timetable','Jadwal Kelas':'Class Timetable','Jurnal Kelas':'Class Journal','Permainan Edukasi':'Educational Games',Pengumuman:'Announcements',Pengaturan:'Settings','Pengaturan Umum':'General Settings',Tampilan:'Appearance',Tentang:'About','Profil Saya':'My Profile','Soal Ujian':'Exam Questions','Modul Ajar':'Teaching Modules','Bahan Ajar':'Teaching Materials','Media Ajar':'Teaching Media','Cetak Kartu':'Print Cards',Surat:'Letters','Keuangan Kelas':'Class Finance','Master Database':'Master Database','Manajemen Pengguna':'User Management',Server:'Server','Urutkan Menu':'Sort Menu','Ping Jaringan':'Network Ping',Ekstrakurikuler:'Extracurricular','Absensi Kelasku':'Class Attendance','Rekap Absensi':'Attendance Recap'};
 const trl=t=>PF().lang=='en'?(TRL[t]||tx(t)):t;
 const ordM=(a,r,all)=>{const o=(DB.set.mord||{})[r]||[],hd=(DB.set.mhide||{})[r]||[],k=i=>i.id||i.t;return a.filter(i=>all||!hd.includes(k(i))||k(i)=='dash'||k(i)=='umum').map((x,i)=>[x,i]).sort((p,q)=>{const a=o.indexOf(k(p[0])),b=o.indexOf(k(q[0]));return(a<0?1e3+p[1]:a)-(b<0?1e3+q[1]:b)}).map(x=>x[0])};
 /* ---- Master CRUD generik */
@@ -1594,7 +1594,7 @@ function kalenderP(v){v.onclick=v.onchange=v.oninput=v.onkeydown=null;const T=ne
  <div class="pnl"><b>📌 ${esc(KALS.sel)}</b>${sev.length?'<ul>'+sev.map(e=>`<li>${esc(e.n)} <small>(${e.t})</small></li>`).join('')+'</ul>':'<p><small>Tidak ada peristiwa.</small></p>'}<div class="tw"><table><tr><th>Kalender</th><th>Tanggal tersebut</th></tr><tr><td>Masehi</td><td>${esc(new Intl.DateTimeFormat('id',{dateStyle:'full'}).format(sd))}</td></tr>${cv}</table></div></div>
  <div class="pnl"><b>🎓 Kalender Pendidikan</b>${ed?`<div class="row"><label>Mulai<input type="date" id="k1" value="${esc(KALS.sel)}"></label><label>Sampai (opsional)<input type="date" id="k2"></label><label style="flex:2 1 200px">Kegiatan<input id="k3" placeholder="mis. Libur Semester, PTS, Rapor"></label><label>Jenis<select id="k4"><option>Libur</option><option>Ujian</option><option>Kegiatan</option><option>Efektif</option></select></label><button data-a="add" type="button">+ Tambah</button></div>`:'<p><small>Kalender pendidikan diisi oleh Guru/Super Admin.</small></p>'}
  <div class="tw"><table><tr><th>Mulai</th><th>Sampai</th><th>Kegiatan</th><th>Jenis</th>${ed?'<th></th>':''}</tr>${rows.map((r,i)=>[r,i]).sort((a,b)=>String(a[0].Tanggal).localeCompare(b[0].Tanggal)).map(([r,i])=>`<tr><td>${esc(r.Tanggal)}</td><td>${esc(r.Sampai||'')}</td><td>${esc(r.Kegiatan)}</td><td>${esc(r.Jenis)}</td>${ed?`<td><button class="g" data-a="del" data-i="${i}" type="button">Hapus</button></td>`:''}</tr>`).join('')||'<tr><td colspan="5">Belum ada data.</td></tr>'}</table></div>
- <div class="row" style="align-items:end;margin-top:8px"><label>Hari efektif: dari<input type="date" id="e1"></label><label>sampai<input type="date" id="e2"></label><button class="g" data-a="ef" type="button">Hitung</button></div><small id="eh">Dihitung Senin–Jumat, dikurangi hari libur nasional dan entri berjenis Libur.</small></div>`;
+ <div class="row" style="align-items:end;margin-top:8px"><label>Hari efektif: dari<input type="date" id="e1"></label><label>sampai<input type="date" id="e2"></label><button class="g" data-a="ef" type="button">Hitung</button></div><small id="eh">Dihitung Senin–Jumat, dikurangi hari libur nasional dan entri berjenis Libur. Entri berjenis Libur otomatis menjadi hari libur di Absensi.</small></div>`;
  const re=()=>kalenderP(v);
  v.onchange=e=>{const t=e.target;if(t.id=='km'){KALS.m=+t.value;re()}else if(t.id=='ky'){if(+t.value>1800&&+t.value<2400){KALS.y=+t.value;re()}}else if(t.id=='ks'){KALS.sys=t.value;re()}};
  v.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
@@ -1603,6 +1603,85 @@ function kalenderP(v){v.onclick=v.onchange=v.oninput=v.onkeydown=null;const T=ne
   else if(a=='add'){const o={Tanggal:v.querySelector('#k1').value,Sampai:v.querySelector('#k2').value,Kegiatan:v.querySelector('#k3').value.trim(),Jenis:v.querySelector('#k4').value};if(!o.Tanggal||!o.Kegiatan)return alert('Isi tanggal mulai dan kegiatan.');if(o.Sampai&&o.Sampai<o.Tanggal)return alert('Tanggal selesai harus setelah tanggal mulai.');rows.push(o);save();re()}
   else if(a=='del'&&confirm('Hapus entri ini?')){rows.splice(+b.dataset.i,1);save();re()}
   else if(a=='ef'){const s=v.querySelector('#e1').value,t=v.querySelector('#e2').value;if(!s||!t||t<s)return alert('Isi rentang tanggal dengan benar.');let tot=0,ef=0,lb=0;for(let d=new Date(s+'T12:00');kIso(d)<=t;d.setDate(d.getDate()+1)){tot++;if(d.getDay()%6==0)continue;if(kInfo(d,rows).some(x=>x.t=='libur'))lb++;else ef++}v.querySelector('#eh').textContent=`${ef} hari efektif (Senin–Jumat) dari ${tot} hari kalender; ${lb} hari kerja libur.`}}}
+/*PERPUS*/
+/* ===== Hari libur terpadu: Kalender (kaldik) + libur manual + libur nasional tetap, dipakai Absensi ===== */
+let _LM={k:'',m:null};
+function liburMap(){const kd=(DB.data&&DB.data.kaldik)||[],lg=(DB.data&&DB.data.libur)||[],key=(DB._ts||'')+'|'+kd.length+'|'+lg.length;if(_LM.k===key&&_LM.m)return _LM.m;
+ const m=new Map(),add=(t,ket,src)=>{if(/^\d{4}-\d{2}-\d{2}$/.test(String(t))&&!m.has(t))m.set(t,{ket:ket||'Libur',src})};
+ kd.forEach(r=>{if(!r||String(r.Jenis||'').toLowerCase()!='libur'||!r.Tanggal)return;let a=new Date(r.Tanggal+'T00:00:00Z');const e=new Date((r.Sampai&&r.Sampai>=r.Tanggal?r.Sampai:r.Tanggal)+'T00:00:00Z');if(isNaN(a)||isNaN(e))return;for(let n=0;a<=e&&n<400;n++,a.setUTCDate(a.getUTCDate()+1))add(a.toISOString().slice(0,10),r.Kegiatan,'Kalender')});
+ lg.forEach(r=>r&&add(r.Tanggal,r.Ket,'Manual'));_LM={k:key,m};return m}
+function isLibur(iso){const x=liburMap().get(iso);if(x)return x;try{const f=KAL_FIX[+iso.slice(8,10)+'-'+(+iso.slice(5,7))];if(f&&f[1])return{ket:f[0],src:'Libur nasional'}}catch(e){}return null}
+function liburMig(){try{const lg=DB.data&&DB.data.libur;if(!lg||!lg.length)return;const kd=DB.data.kaldik=DB.data.kaldik||[];lg.forEach(r=>{if(r&&r.Tanggal&&!kd.some(k=>String(k.Jenis).toLowerCase()=='libur'&&k.Tanggal<=r.Tanggal&&r.Tanggal<=(k.Sampai||k.Tanggal)))kd.push({Tanggal:r.Tanggal,Sampai:'',Kegiatan:r.Ket||'Libur',Jenis:'Libur'})});DB.data.libur=[];save()}catch(e){console.error('liburMig',e)}}
+function liburInfoHtml(){const o=[],d=new Date(SD()+'T00:00:00Z');for(let i=0;i<90&&o.length<5;i++,d.setUTCDate(d.getUTCDate()+1)){const iso=d.toISOString().slice(0,10),x=isLibur(iso);if(x)o.push(fd(iso)+' – '+esc(x.ket))}return`<br><small>🔄 Hari libur tersinkron otomatis dari <b>Kalender</b> (jenis Libur) dan libur nasional tetap. ${o.length?'Libur terdekat: '+o.join('; ')+'.':'Tidak ada libur dalam 90 hari ke depan.'}</small>`}
+
+/* ===== Sekolahku › Perpustakaan ===== */
+const PDDC=[['000','Karya Umum'],['100','Filsafat & Psikologi'],['200','Agama'],['300','Ilmu Sosial'],['400','Bahasa'],['500','Ilmu Murni (Sains)'],['600','Ilmu Terapan (Teknologi)'],['700','Kesenian & Olahraga'],['800','Sastra'],['900','Sejarah & Geografi']],PKND=['Baik','Rusak Ringan','Rusak Berat','Hilang'],PCOL=['Kode','Judul','Pengarang','Penerbit','Tahun','ISBN','Klasifikasi','Rak','Eks','Kondisi'],
+PS={t:'cari',q:'',kat:'',rak:'',ed:-1,sel:new Set()},
+PLCSS='.plw{display:flex;flex-wrap:wrap;gap:2mm}.plb{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-family:Arial,Helvetica,sans-serif;font-weight:700;line-height:1.2;overflow:hidden;padding:1mm;break-inside:avoid;page-break-inside:avoid;color:#000;background:#fff}.plh{font-size:5.5pt;font-weight:600;border-bottom:1px solid #000;margin-bottom:1mm;width:100%}.plk{font-size:5.5pt;font-weight:400;margin-top:1mm}',
+pLab=b=>({k:String(b.Klasifikasi||'').trim()||'---',a:String(b.Pengarang||'').replace(/[^A-Za-z\u00C0-\u024F]/g,'').slice(0,3).toUpperCase()||'---',j:String(b.Judul||'').replace(/^[^A-Za-z0-9\u00C0-\u024F]+/,'').charAt(0).toLowerCase()}),
+pKode=()=>{let m=0;(DB.data.perpus||[]).forEach(b=>{const n=parseInt(String(b.Kode||'').replace(/\D/g,''));if(n>m)m=n});return'B'+String(m+1).padStart(4,'0')};
+function perpusP(v){
+ v.onclick=v.onchange=v.oninput=v.onkeydown=null;
+ const rows=DB.data.perpus=DB.data.perpus||[],ed=me.r=='admin'||me.r=='koperasi'||(me.r=='guru'&&/pustaka/i.test(me.jabatan||''));
+ if(!ed&&(PS.t=='tambah'||PS.t=='label'))PS.t='cari';
+ const nm=s=>String(s||'').toLowerCase(),ktg=b=>b.Kategori||(String(b.Klasifikasi||'').charAt(0)&&/\d/.test(String(b.Klasifikasi).charAt(0))?String(b.Klasifikasi).charAt(0)+'00':''),lok=b=>b.Rak?esc(b.Rak):'<i>belum diisi</i>',
+ flt=()=>{const q=nm(PS.q).trim();return rows.filter(b=>(!PS.kat||ktg(b)==PS.kat)&&(!PS.rak||b.Rak==PS.rak)&&(!q||[b.Judul,b.Pengarang,b.Kode,b.ISBN,b.Penerbit].some(x=>nm(x).includes(q)))).sort((a,b)=>(nm(b.Judul).startsWith(q)?1:0)-(nm(a.Judul).startsWith(q)?1:0)||String(a.Judul||'').localeCompare(String(b.Judul||''),'id'))},
+ raks=()=>[...new Set(rows.map(b=>b.Rak).filter(Boolean))].sort((a,b)=>String(a).localeCompare(String(b),'id',{numeric:true})),
+ selK=()=>`<label>Kategori<select id="pk"><option value="">Semua kategori</option>${PDDC.map(([c,n])=>`<option value="${c}" ${PS.kat==c?'selected':''}>${c} – ${n}</option>`).join('')}</select></label>`,
+ selR=()=>`<label>Rak<select id="pr"><option value="">Semua rak</option>${raks().map(r=>`<option ${PS.rak==r?'selected':''}>${esc(r)}</option>`).join('')}</select></label>`,
+ qIn=()=>`<label style="flex:2 1 240px">Cari judul<input id="pq" value="${esc(PS.q)}" placeholder="Ketik judul buku (atau pengarang / kode)…" autocomplete="off"></label>`;
+ /* --- Cari buku + letak rak --- */
+ const hs=()=>{const el=$('#phs');if(!el)return;const q=PS.q.trim();if(!rows.length){el.innerHTML='<p><small>Belum ada buku terdaftar.</small></p>';return}
+  if(!q&&!PS.kat&&!PS.rak){el.innerHTML=`<p><small>Terdaftar ${rows.length} judul (${rows.reduce((s,b)=>s+(+b.Eks||1),0)} eksemplar). Ketik judul untuk melihat letak raknya.</small></p>`;return}
+  const r=flt();el.innerHTML=`<p><small>${r.length} buku ditemukan${r.length>40?' (40 teratas)':''}.</small></p><div class="grid2">${r.slice(0,40).map(b=>`<div class="cd"><b>${esc(b.Judul)}</b><br><small>${esc([b.Pengarang,b.Penerbit,b.Tahun].filter(Boolean).join(' · '))}</small><div style="margin:6px 0"><span style="background:#dcfce7;color:#14532d;border-radius:8px;padding:3px 9px;font-weight:700">📍 Rak: ${lok(b)}</span></div><small>Klasifikasi ${esc(b.Klasifikasi||'-')} · ${esc(b.Eks||1)} eksemplar · ${esc(b.Kondisi||'Baik')}</small></div>`).join('')||'<p>Tidak ada buku yang cocok.</p>'}</div>`},
+ tCari=el=>{el.innerHTML=`<div class="pnl"><b>🔎 Cari Buku &amp; Letak Rak</b><div class="row">${qIn()}${selK()}${selR()}</div><div id="phs"></div></div>`;hs()};
+ /* --- Daftar buku terdaftar --- */
+ const dt=()=>{const r=flt();$('#pdc').textContent='('+r.length+' dari '+rows.length+' judul)';$('#pdt').innerHTML=`<table><tr><th>No</th><th>Kode</th><th>Judul</th><th>Pengarang</th><th>Klasifikasi</th><th>Rak</th><th>Eks</th><th>Kondisi</th>${ed?'<th class="np"></th>':''}</tr>${r.map((b,i)=>`<tr><td>${i+1}</td><td>${esc(b.Kode)}</td><td>${esc(b.Judul)}</td><td>${esc(b.Pengarang)}</td><td>${esc(b.Klasifikasi)}</td><td>${esc(b.Rak)}</td><td>${esc(b.Eks)}</td><td>${esc(b.Kondisi)}</td>${ed?`<td class="np"><button class="g" type="button" data-pe="${rows.indexOf(b)}">Edit</button> <button class="g" type="button" data-pd="${rows.indexOf(b)}">Hapus</button></td>`:''}</tr>`).join('')||'<tr><td colspan="9">Belum ada data.</td></tr>'}</table>`},
+ tDaftar=el=>{el.innerHTML=`<div class="pnl"><b>📚 Daftar Buku Terdaftar</b> <small id="pdc"></small><div class="row np">${qIn()}${selK()}${selR()}</div><div class="tw" id="pdt"></div><div class="row np" style="margin-top:8px"><button class="g" type="button" onclick="pPrint()">Cetak</button>${['pdf','docx','xlsx','csv','json'].map(f=>`<button class="g" type="button" data-y="${f}">${f.toUpperCase()}</button>`).join('')}</div></div>`;dt()};
+ /* --- Tambah / edit / impor --- */
+ const tTambah=el=>{const e=PS.ed>=0?rows[PS.ed]:null,b=e||{},f=(id,l,val,ex)=>`<label>${l}<input id="${id}" value="${esc(val)}" ${ex||''}></label>`;
+  el.innerHTML=`<div class="pnl"><b>${e?'✏️ Edit Buku':'➕ Tambah Buku'}</b><div class="row">${f('pfk','No. Induk / Kode buku',e?b.Kode:pKode())}<label style="flex:3 1 260px">Judul*<input id="pfj" value="${esc(b.Judul||'')}"></label>${f('pfa','Pengarang',b.Pengarang||'')}${f('pfp','Penerbit',b.Penerbit||'')}${f('pft','Tahun',b.Tahun||'','inputmode="numeric" maxlength="4"')}${f('pfi','ISBN',b.ISBN||'')}</div>
+  <div class="row"><label>Kategori (DDC)<select id="pfc"><option value="">Pilih kategori</option>${PDDC.map(([c,n])=>`<option value="${c}" ${ktg(b)==c?'selected':''}>${c} – ${n}</option>`).join('')}</select></label>${f('pfn','Nomor klasifikasi',b.Klasifikasi||'','placeholder="mis. 812"')}<label>Rak (letak buku)<input id="pfr" list="prk" value="${esc(b.Rak||'')}" placeholder="mis. Rak A-2"><datalist id="prk">${raks().map(r=>`<option value="${esc(r)}">`).join('')}</datalist></label>${f('pfe','Jumlah eksemplar',b.Eks||1,'type="number" min="1"')}<label>Kondisi<select id="pfd">${opt(PKND,b.Kondisi||'Baik')}</select></label>${f('pfm','Keterangan',b.Keterangan||'')}</div>
+  <div class="row"><button type="button" id="pfs">💾 ${e?'Simpan Perubahan':'Simpan Buku'}</button>${e?'<button class="g" type="button" id="pfx">Batal</button>':''}</div></div>
+  <div class="pnl"><b>📥 Impor dari Excel / CSV</b><p><small>Kolom yang dikenali: Kode/No Induk, Judul, Pengarang, Penerbit, Tahun, ISBN, Klasifikasi, Kategori, Rak, Eksemplar, Kondisi, Keterangan. Kode yang sama diperbarui, kode baru ditambahkan.</small></p><div class="row"><input type="file" id="pfile" accept=".xlsx,.xls,.csv"><button class="g" type="button" id="ptpl">⬇️ Unduh template</button></div></div>`},
+ sv=()=>{const g=i=>$('#'+i).value.trim(),j=g('pfj');if(!j)return alert('Judul buku wajib diisi.');const kd=g('pfk')||pKode();if(rows.some((x,i)=>x.Kode==kd&&i!=PS.ed))return alert('No. Induk '+kd+' sudah dipakai buku lain.');const kt=g('pfc'),o={Kode:kd,Judul:j,Pengarang:g('pfa'),Penerbit:g('pfp'),Tahun:g('pft'),ISBN:g('pfi'),Kategori:kt,Klasifikasi:g('pfn')||kt,Eks:Math.max(1,parseInt(g('pfe'))||1),Rak:g('pfr'),Kondisi:g('pfd')||'Baik',Keterangan:g('pfm')};if(PS.ed>=0)rows[PS.ed]=o;else rows.push(o);logA('Perpustakaan','Perpustakaan',(PS.ed>=0?'Ubah buku: ':'Tambah buku: ')+j);PS.ed=-1;save();PS.t='daftar';re()},
+ imp=async f=>{if(!window.XLSX)return alert('Pustaka XLSX tidak termuat (perlu internet).');try{const wb=XLSX.read(await f.arrayBuffer(),{type:'array'}),js=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:''});let n=0,u=0;const G=(o,a)=>{for(const k in o)if(a.includes(k.toLowerCase().replace(/[^a-z0-9]/g,'')))return String(o[k]).trim();return''};
+  js.forEach(o=>{const j=G(o,['judul','judulbuku','title']);if(!j)return;const kn=G(o,['klasifikasi','ddc','noklasifikasi','nomorklasifikasi']),kt=G(o,['kategori']),k0=/^\d/.test(kt)?kt.charAt(0)+'00':'',b={Kode:G(o,['kode','kodebuku','noinduk','nomorinduk','induk']),Judul:j,Pengarang:G(o,['pengarang','penulis','author']),Penerbit:G(o,['penerbit','publisher']),Tahun:G(o,['tahun','tahunterbit']),ISBN:G(o,['isbn']),Kategori:k0,Klasifikasi:kn||k0,Eks:Math.max(1,parseInt(G(o,['eks','eksemplar','jumlah','jml']))||1),Rak:G(o,['rak','lokasi','lokasirak','letakrak']),Kondisi:G(o,['kondisi'])||'Baik',Keterangan:G(o,['keterangan','catatan'])},i=b.Kode?rows.findIndex(x=>x.Kode==b.Kode):-1;if(i>=0){rows[i]=b;u++}else{b.Kode=pKode();rows.push(b);n++}});
+  save();logA('Perpustakaan','Perpustakaan','Impor buku: '+n+' baru, '+u+' diperbarui');alert(n+' buku ditambahkan, '+u+' diperbarui.');PS.t='daftar';re()}catch(x){alert('Gagal membaca berkas: '+x.message)}};
+ /* --- Cetak label --- */
+ const LC=()=>Object.assign({w:3,h:4,fs:14,bd:true,hd:'',kd:true,cp:'eks'},DB.set.perpusLabel||{}),
+ lbl=(b,c)=>{const L=pLab(b),s=`font-size:${c.fs}pt`;return`<div class="plb" style="width:${c.w}cm;height:${c.h}cm;${c.bd?'border:1px solid #000;':''}">${c.hd?`<div class="plh">${esc(c.hd)}</div>`:''}<div style="${s}">${esc(L.k)}</div><div style="${s}">${esc(L.a)}</div><div style="${s}">${esc(L.j)}</div>${c.kd&&b.Kode?`<div class="plk">${esc(b.Kode)}</div>`:''}</div>`},
+ lp=()=>{const c=LC(),s=rows.filter(b=>PS.sel.has(b.Kode)).slice(0,6);$('#plp').innerHTML=(s.length?s:[{Judul:'Contoh Judul',Pengarang:'Chairil Anwar',Klasifikasi:'812',Kode:'B0001'}]).map(b=>lbl(b,c)).join('')},
+ ll=()=>{const r=flt();$('#lcn').textContent=PS.sel.size;$('#pll').innerHTML=`<table><tr><th></th><th>Kode</th><th>Judul</th><th>Label</th><th>Eks</th></tr>${r.map(b=>{const L=pLab(b);return`<tr><td><input type="checkbox" data-ps="${esc(b.Kode)}" ${PS.sel.has(b.Kode)?'checked':''} style="width:auto"></td><td>${esc(b.Kode)}</td><td>${esc(b.Judul)}</td><td><b>${esc(L.k)} ${esc(L.a)} ${esc(L.j)}</b></td><td>${esc(b.Eks)}</td></tr>`}).join('')||'<tr><td colspan="5">Belum ada buku.</td></tr>'}</table>`},
+ tLabel=el=>{const c=LC();el.innerHTML=`<div class="pnl"><b>🏷️ Label Buku</b><br><small>Format label punggung buku: <b>nomor klasifikasi</b>, <b>3 huruf pertama pengarang</b> (kapital), dan <b>1 huruf pertama judul</b> (kecil). Ukuran umum 3 × 4 cm, ditempel ± 3 cm dari tepi bawah punggung buku.</small>
+  <div class="row"><label>Lebar (cm)<input id="lw" type="number" step=".1" min="1" max="21" value="${c.w}"></label><label>Tinggi (cm)<input id="lh" type="number" step=".1" min="1" max="29" value="${c.h}"></label><label>Huruf (pt)<input id="lf" type="number" min="6" max="40" value="${c.fs}"></label><label>Jumlah label<select id="lc"><option value="eks" ${c.cp=='eks'?'selected':''}>Sesuai jumlah eksemplar</option><option value="1" ${c.cp=='1'?'selected':''}>1 per judul</option></select></label><label style="flex:2 1 200px">Judul header (opsional)<input id="lt" value="${esc(c.hd)}" placeholder="mis. PERPUSTAKAAN SEKOLAH"></label></div>
+  <div class="row"><label><span><input type="checkbox" id="lb" ${c.bd?'checked':''} style="width:auto"> Garis tepi (bantu memotong)</span></label><label><span><input type="checkbox" id="lk" ${c.kd?'checked':''} style="width:auto"> Tampilkan No. Induk kecil</span></label></div>
+  <small>Pratinjau (ukuran sebenarnya):</small><style>${PLCSS}</style><div id="plp" class="plw" style="background:#fff;padding:8px;border-radius:8px"></div></div>
+  <div class="pnl"><b>Pilih buku untuk dicetak</b><div class="row np">${qIn()}${selK()}${selR()}</div><div class="row np"><button class="g" type="button" id="lsa">Pilih semua yang tampil</button><button class="g" type="button" id="lsn">Kosongkan pilihan</button><button type="button" id="lpr">🖨️ Cetak label terpilih (<span id="lcn">0</span>)</button></div><div class="tw" id="pll"></div></div>`;lp();ll()},
+ cfg=()=>{const n=(i,d,a,b)=>{const x=parseFloat($('#'+i).value);return x>=a&&x<=b?x:d};DB.set.perpusLabel={w:n('lw',3,1,21),h:n('lh',4,1,29),fs:n('lf',14,6,40),cp:$('#lc').value,hd:$('#lt').value.trim(),bd:$('#lb').checked,kd:$('#lk').checked};save();lp()},
+ pr=()=>{const s=rows.filter(b=>PS.sel.has(b.Kode));if(!s.length)return alert('Pilih minimal satu buku.');const c=LC(),o=[];s.forEach(b=>{const n=c.cp=='eks'?Math.max(1,+b.Eks||1):1;for(let i=0;i<n&&o.length<2000;i++)o.push(lbl(b,c))});logA('Cetak Label','Perpustakaan',o.length+' label buku');openPrint('<style>'+PLCSS+'</style><div class="plw">'+o.join('')+'</div>','Label Buku Perpustakaan',{})};
+ const re=()=>perpusP(v),T=[['cari','🔎 Cari Buku'],['daftar','📚 Daftar Buku'],...(ed?[['tambah','➕ Tambah / Edit'],['label','🏷️ Cetak Label']]:[])],ref=()=>PS.t=='cari'?hs():PS.t=='daftar'?dt():ll();
+ v.innerHTML=`<h2>📚 Perpustakaan</h2><div class="row np" style="flex:0;flex-wrap:wrap;gap:6px">${T.map(([k,t])=>`<button type="button" class="${PS.t==k?'':'g'}" data-pt="${k}">${t}</button>`).join('')}</div><div id="pbody"></div>`;
+ ({cari:tCari,daftar:tDaftar,tambah:tTambah,label:tLabel})[PS.t]($('#pbody'));
+ v.oninput=e=>{const t=e.target;if(t.id=='pq'){PS.q=t.value;ref()}};
+ v.onchange=e=>{const t=e.target;if(t.id=='pk'||t.id=='pr'){PS[t.id=='pk'?'kat':'rak']=t.value;ref();return}
+  if(t.dataset.ps!==undefined){t.checked?PS.sel.add(t.dataset.ps):PS.sel.delete(t.dataset.ps);$('#lcn').textContent=PS.sel.size;lp();return}
+  if(['lw','lh','lf','lc','lt','lb','lk'].includes(t.id)){cfg();return}
+  if(t.id=='pfc'){const n=$('#pfn');if(n&&!n.value.trim())n.value=t.value;return}
+  if(t.id=='pfile'&&t.files[0]&&ed){imp(t.files[0]);t.value=''}};
+ v.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.pt){PS.t=b.dataset.pt;if(PS.t!='tambah')PS.ed=-1;re();return}
+  if(b.dataset.y){exportAs(b.dataset.y,'daftar-buku-perpustakaan',PCOL,flt());return}
+  if(!ed)return;
+  if(b.dataset.pe!==undefined){PS.ed=+b.dataset.pe;PS.t='tambah';re();return}
+  if(b.dataset.pd!==undefined){const x=rows[+b.dataset.pd];if(x&&confirm('Hapus buku "'+x.Judul+'" dari daftar?')){rows.splice(+b.dataset.pd,1);PS.sel.delete(x.Kode);logA('Perpustakaan','Perpustakaan','Hapus buku: '+x.Judul);save();dt()}return}
+  if(b.id=='pfs')return sv();
+  if(b.id=='pfx'){PS.ed=-1;PS.t='daftar';re();return}
+  if(b.id=='ptpl'){exportAs('xlsx','template-buku-perpustakaan',PCOL,[{Kode:'B0001',Judul:'Contoh Judul Buku',Pengarang:'Chairil Anwar',Penerbit:'Penerbit',Tahun:'2020',ISBN:'',Klasifikasi:'812',Rak:'Rak A-1',Eks:2,Kondisi:'Baik'}]);return}
+  if(b.id=='lsa'){flt().forEach(x=>PS.sel.add(x.Kode));ll();lp();return}
+  if(b.id=='lsn'){PS.sel.clear();ll();lp();return}
+  if(b.id=='lpr')pr()}}
+
 const isAllK=k=>!String(k==null?'':k).trim()||/^semua/i.test(String(k).trim());
 const kRom={I:1,II:2,III:3,IV:4,V:5,VI:6},
 kGr=x=>{x=String(x||'').trim().toUpperCase().replace(/^KELAS\s*/,'');let m=/^(\d{1,2})/.exec(x);if(m)return{g:+m[1],s:x.slice(m[0].length).replace(/[\s\-_.]/g,'')};m=/^(VI|IV|V|III|II|I)(?![A-Z]{2})/.exec(x);return m?{g:kRom[m[1]],s:x.slice(m[1].length).replace(/[\s\-_.]/g,'')}:null},
@@ -2182,7 +2261,7 @@ function cloudP(el){el.innerHTML=`<b>☁️ Penyimpanan Cloud (Supabase)</b> <sm
  <div class="row"><label style="flex:2 1 240px">Project URL<input id="cu" placeholder="https://xxxx.supabase.co" value="${esc(CL.url||'')}"></label><label style="flex:3 1 260px">Anon public key<input id="ck" type="password" value="${esc(CL.key||'')}"></label><label><span><input type="checkbox" id="co2" ${CL.on?'checked':''} style="width:auto"> Aktifkan sinkron</span></label></div>
  <div class="row"><button id="csy" type="button">🔄 Sinkronisasi Manual</button><button class="g" id="cs" type="button">Simpan & Uji</button><button class="g" id="cup" type="button">⬆ Unggah sekarang</button><button class="g" id="cdn" type="button">⬇ Ambil dari cloud</button><button class="g" id="cin2" type="button">📊 Cek Penyimpanan</button><small id="cst">${esc(CL.st||'')}</small></div><div id="cin"></div>
  <details><summary>Langkah setup (sekali saja)</summary><small>Di Supabase buka SQL Editor, tempel, lalu Run (aman diulang). Kunci Project URL &amp; anon key yang sama dipakai di semua perangkat:</small><pre style="white-space:pre-wrap;font-size:12px">-- =====================================================================
--- MySAPANSA - setup Supabase (v7) agar SEMUA data tersinkron di SEMUA perangkat
+-- MySAPANSA - setup Supabase (v8) agar SEMUA data tersinkron di SEMUA perangkat
 -- (HP, tablet, laptop/PC, browser apa pun, memakai satu Project URL + anon key)
 --
 -- Cara pakai: Supabase &gt; SQL Editor &gt; New query &gt; tempel semua &gt; Run.
@@ -2202,6 +2281,9 @@ function cloudP(el){el.innerHTML=`<b>☁️ Penyimpanan Cloud (Supabase)</b> <sm
 -- disimpan pada baris kv id = mysapansa_kupon. Tidak ada tabel/kolom baru.
 -- Master CP &amp; ATP (data, alamat sumber, pemetaan kolom) ikut dokumen mysapansa_db, tidak perlu id baru.
 -- v7 menambah fungsi opsional public.cpatp_rapikan_duplikat() (bagian 7c) untuk merapikan duplikat CP &amp; ATP di cloud.
+-- v8 (menu Sekolahku): data Perpustakaan (data.perpus), hari libur dari Kalender (data.kaldik) dan libur manual
+--    ikut dokumen mysapansa_db, jadi TIDAK ada tabel baru. v8 hanya menambah view pemeriksaan sinkron (7d)
+--    dan kolom pemeriksaan baru di bagian B. Aman dijalankan di atas v7.
 -- =====================================================================
 
 -- 1. Tabel penyimpanan utama
@@ -2427,6 +2509,22 @@ revoke all on function public.cpatp_rapikan_duplikat() from public, anon, authen
 
 -- Pakai bila pemeriksaan F menampilkan duplikat (jalankan terpisah): select public.cpatp_rapikan_duplikat();
 
+-- 7d. View pemeriksaan sinkron lintas perangkat (hanya hitungan, bukan isi data).
+--     Jalankan: select * from public.v_sinkron_mysapansa;  lalu bandingkan angkanya dengan aplikasi di tiap perangkat.
+--     (Bila muncul error pada "security_invoker", hapus baris "with (security_invoker = true)".)
+create or replace view public.v_sinkron_mysapansa
+with (security_invoker = true) as
+select updated_at,
+       pg_size_pretty(pg_column_size(data)::bigint) as ukuran,
+       case when jsonb_typeof(data-&gt;'users') = 'array' then jsonb_array_length(data-&gt;'users') else 0 end as jumlah_akun,
+       case when jsonb_typeof(data-&gt;'data'-&gt;'perpus') = 'array' then jsonb_array_length(data-&gt;'data'-&gt;'perpus') else 0 end as jumlah_buku_perpustakaan,
+       case when jsonb_typeof(data-&gt;'data'-&gt;'kaldik') = 'array' then jsonb_array_length(data-&gt;'data'-&gt;'kaldik') else 0 end as jumlah_agenda_kalender,
+       case when jsonb_typeof(data-&gt;'data'-&gt;'libur') = 'array' then jsonb_array_length(data-&gt;'data'-&gt;'libur') else 0 end as jumlah_libur_manual_lama
+from public.kv
+where id = 'mysapansa_db';
+
+grant select on public.v_sinkron_mysapansa to anon, authenticated;
+
 -- 8. Muat ulang skema API agar perubahan langsung berlaku
 notify pgrst, 'reload schema';
 
@@ -2451,6 +2549,8 @@ select id,
        jsonb_array_length(coalesce(data-&gt;'users', '[]'::jsonb))                 as jumlah_akun,
        jsonb_array_length(coalesce(data-&gt;'data'-&gt;'surat', '[]'::jsonb))         as jumlah_surat,
        jsonb_array_length(coalesce(data-&gt;'data'-&gt;'absen', '[]'::jsonb))         as jumlah_absensi,
+       jsonb_array_length(coalesce(data-&gt;'data'-&gt;'perpus', '[]'::jsonb))        as jumlah_buku_perpustakaan,
+       jsonb_array_length(coalesce(data-&gt;'data'-&gt;'kaldik', '[]'::jsonb))        as jumlah_agenda_kalender,
        length(coalesce(data-&gt;'set'-&gt;'kop'-&gt;&gt;'ttk', ''))                         as ttd_kepsek,
        length(coalesce(data-&gt;'set'-&gt;'kop'-&gt;&gt;'stp', ''))                         as stempel
 from public.kv
