@@ -261,6 +261,18 @@ body.glass .dvbox{background:color-mix(in srgb,var(--card) var(--go,68%),transpa
 .dvsl{border:1px solid var(--ln,#ccc);border-radius:10px;padding:10px 14px;margin:8px 0}
 .dvpg canvas{width:100%;height:auto;display:block;margin:8px 0;border:1px solid var(--ln,#ccc);background:#fff}
 .dvl{max-height:40vh;overflow:auto;margin:8px 0}
+.dvbody,.dvc,.dvim{user-select:text;-webkit-user-select:text}
+.dvtb{position:sticky;top:0;z-index:6;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 4px;background:var(--card,#fff);border-bottom:1px solid var(--ln,#ccc)}
+.dvtb .dvq{flex:1 1 170px;min-width:120px;margin:0}.dvtb button{padding:5px 9px;margin:0}.dvtb button.on{outline:2px solid var(--c,#2563eb)}.dvtb select{width:auto;margin:0;max-width:190px}.dvn{font-size:12px;min-width:44px;text-align:center}.dvst{flex-basis:100%;opacity:.8}
+mark.dvmk{background:#fde047;color:#000;border-radius:2px;padding:0}mark.dvmk.cur{background:#fb923c;outline:2px solid #ea580c}
+.dvc{font-size:calc(1em*var(--dz,1))}.dvc .dvpre{font-size:calc(13px*var(--dz,1))}.dvc.dvnw .dvpre{white-space:pre;overflow-x:auto}
+.dvpdf{background:#8882;padding:8px 0}.dvpw{position:relative;margin:8px auto;background:#fff;box-shadow:0 1px 6px #0004;overflow:hidden}.dvpw canvas{display:block}.dvph{position:absolute;inset:0;display:grid;place-items:center;color:#999;font-size:13px}
+.dvtl{position:absolute;inset:0;overflow:hidden;line-height:1}.dvtl span,.dvtl br{color:transparent;position:absolute;white-space:pre;cursor:text;transform-origin:0 0}.dvtl ::selection{background:#2563eb55}.dvtl mark.dvmk{color:transparent}
+.dvim{overflow:auto;max-height:70vh;text-align:center;cursor:grab;background:#8883;border-radius:8px}.dvim.dg{cursor:grabbing}
+.dvtab{border-collapse:collapse;font-size:13px}.dvtab td,.dvtab th{border:1px solid var(--ln,#ccc);padding:3px 7px;white-space:pre-wrap;vertical-align:top}.dvtab th{background:#8882}
+.dvc.dvrf.dvqon .dvtab tr:not(.dvhit):not(:first-child){display:none}
+.dvbox.full{width:100%;height:100%;max-height:100vh;border-radius:0}
+
 </style>
 </head>
 <body>
@@ -3248,7 +3260,7 @@ const CVG={
  cv_img:{t:'Gambar',i:'🖼️',d:'Ubah ukuran, potong, putar, tanda air, editor foto, meme, perbesar, hapus latar, sensor wajah, dan lainnya.',tools:['imgconv','resizeimg','cropimg','rotimg','wmimg','imged','meme','upscale','rembg','blurface','html2img','colorpick','collage']},
  cv_util:{t:'Dokumen & Utilitas',i:'🧰',d:'Spreadsheet, dokumen, ebook, arsip ZIP, satuan, zona waktu, dan riwayat Convert.',tools:['sheetcv','doccv','ebook','unit','waktu','riwayat']},
  cv_arc:{t:'Arsip Terkompresi',i:'🗄️',d:'Buat arsip (ZIP, 7z, ZIP bersandi, TAR, TAR.GZ, GZ, pecahan .001) dan ekstrak ZIP, 7z, RAR, TAR, GZ, XZ, BZ2, ISO, dll.',tools:['arcmk','arcx']},
- cv_view:{t:'Dokumen Viewer',i:'👁️',d:'Lihat isi PDF, Word, Excel, PowerPoint, e-book, teks, gambar, dan arsip tanpa aplikasi tambahan.',tools:['viewer']}
+ cv_view:{t:'Dokumen Viewer',i:'👁️',d:'Lihat, cari, dan salin teks dari PDF, Word, Excel, PowerPoint, e-book, teks, gambar (OCR), dan arsip tanpa aplikasi tambahan.',tools:['viewer']}
 };
 let CVT={};
 function cvPage(pg){return v=>{cvStop();v.onclick=v.onchange=v.oninput=v.onkeydown=null;const G=CVG[pg],ts=G.tools.filter(k=>CVX[k]);
@@ -3647,14 +3659,121 @@ const DVR={
   el.innerHTML=`<small>${A.length} berkas di dalam arsip${A.length>300?' (menampilkan 300 pertama)':''}</small><div class="dvl"></div><div class="dvsub"></div>`;const L=el.querySelector('.dvl');
   L.innerHTML=A.slice(0,300).map((e,i)=>`<div class="cvfi"><span>${cvEsc(e.name)} <small>(${cvKB(e.size)})</small></span><span><button type="button" class="g" data-v="${i}">👁 Lihat</button><button type="button" data-d="${i}">⬇</button></span></div>`).join('');
   L.onclick=async e=>{const bt=e.target.closest('button');if(!bt)return;const it=A[+(bt.dataset.v!==undefined?bt.dataset.v:bt.dataset.d)],bl=await it.blob();if(bt.dataset.d!==undefined)cvDL(bl,it.name.split('/').pop());else dvRender(bl,it.name,el.querySelector('.dvsub'))}}};
+/* ===== Dokumen Viewer Lanjutan: cari + sorot, salin, unduh teks, zoom, daftar isi, OCR, PDF teks terpilih ===== */
+async function dvCopy(t){try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(x){}a.remove()}}
+/* Sorot semua kecocokan (juga yang melintasi beberapa elemen). Mengembalikan jumlah kecocokan. */
+function dvHL(root,q,o){o=o||{};root.querySelectorAll('mark.dvmk').forEach(m=>{const p=m.parentNode;if(p)p.replaceChild(document.createTextNode(m.textContent),m)});root.normalize();
+ q=String(q||'').trim();if(!q)return 0;
+ const nodes=[],tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.data&&n.parentElement&&!n.parentElement.closest('script,style,.dvtb')?1:2});
+ for(let n;n=tw.nextNode();)nodes.push(n);
+ let T='',pp=null;const off=[];
+ nodes.forEach(n=>{let sep='';if(T){if(o.join){if(!/\s$/.test(T)&&!/^\s/.test(n.data))sep=' '}else if(n.parentElement!==pp)sep='\n'}T+=sep;off.push(T.length);T+=n.data;pp=n.parentElement});
+ const body=q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/\s+/g,'\\s+'),fl='gu'+(o.cs?'':'i');let re;
+ try{re=new RegExp(o.ww?'(?<![\\p{L}\\p{N}_])'+body+'(?![\\p{L}\\p{N}_])':body,fl)}catch(e){re=new RegExp(body,fl)}
+ const segs=new Map(),fi=s=>{let a=0,b=off.length-1;while(a<b){const m=(a+b+1)>>1;if(off[m]<=s)a=m;else b=m-1}return a};let mc=0,m;
+ while(mc<5000&&(m=re.exec(T))){if(!m[0].length){re.lastIndex++;continue}const s=m.index,e=s+m[0].length;
+  for(let i=fi(s);i<nodes.length&&off[i]<e;i++){const ns=Math.max(s,off[i])-off[i],ne=Math.min(e,off[i]+nodes[i].data.length)-off[i];if(ne>ns){if(!segs.has(i))segs.set(i,[]);segs.get(i).push([ns,ne,mc])}}mc++}
+ segs.forEach((arr,i)=>{const nd=nodes[i],tx=nd.data,fr=document.createDocumentFragment();let p=0;arr.forEach(([a,b,id])=>{if(a>p)fr.append(tx.slice(p,a));const mk=document.createElement('mark');mk.className='dvmk';mk.dataset.m=id;mk.textContent=tx.slice(a,b);fr.append(mk);p=b});if(p<tx.length)fr.append(tx.slice(p));if(nd.parentNode)nd.parentNode.replaceChild(fr,nd)});
+ return mc}
+/* Toolbar bersama: cari, zoom, salin, unduh, cetak */
+function dvBar(root,o){const bar=document.createElement('div');bar.className='dvtb';let cs=false,ww=false,ix=0,cnt=0,tm,dz=1;
+ bar.innerHTML=`<input type="search" class="dvq" placeholder="🔎 Cari di dokumen… (Ctrl+F)" aria-label="Cari teks"><span class="dvn" aria-live="polite"></span><button type="button" class="g" data-a="pv" title="Sebelumnya (Shift+Enter)">▲</button><button type="button" class="g" data-a="nx" title="Berikutnya (Enter)">▼</button><button type="button" class="g" data-a="cs" title="Peka huruf besar/kecil">Aa</button><button type="button" class="g" data-a="ww" title="Cocokkan kata utuh">ab</button>${o.rowfilter?'<button type="button" class="g" data-a="rf" title="Tampilkan hanya baris yang cocok">⛃ Baris cocok</button>':''}${o.tb||''}<button type="button" class="g" data-a="zo" title="Perkecil">🔍−</button><button type="button" class="g" data-a="zi" title="Perbesar">🔍+</button>${o.nowrap?'':'<button type="button" class="g" data-a="wr" title="Tanpa bungkus baris">⇥</button>'}<button type="button" class="g" data-a="sa" title="Pilih semua teks">☑ Pilih semua</button><button type="button" class="g" data-a="cp" title="Salin seluruh teks">📋 Salin teks</button><button type="button" class="g" data-a="tx" title="Unduh teks">⬇ ${o.ext||'.txt'}</button>${o.noprint?'':'<button type="button" class="g" data-a="pr" title="Cetak">🖨️</button>'}<small class="dvst"></small>`;
+ const q=bar.querySelector('.dvq'),nn=bar.querySelector('.dvn'),st=bar.querySelector('.dvst'),say=t=>{st.textContent=t||''},hl=()=>o.hl?o.hl():root;
+ const go=i=>{const R=hl();R.querySelectorAll('mark.dvmk.cur').forEach(m=>m.classList.remove('cur'));if(!cnt){nn.textContent='0/0';return}ix=((i%cnt)+cnt)%cnt;const ms=R.querySelectorAll('mark.dvmk[data-m="'+ix+'"]');ms.forEach(m=>m.classList.add('cur'));if(ms[0])ms[0].scrollIntoView({block:'center',behavior:'smooth'});nn.textContent=(ix+1)+'/'+cnt},
+ run=async keep=>{const v=q.value.trim();if(v&&o.before)await o.before();cnt=dvHL(hl(),v,{cs,ww,join:o.join});root.classList.toggle('dvqon',!!v);if(o.rowfilter)root.querySelectorAll('tr').forEach(r=>r.classList.toggle('dvhit',!!r.querySelector('mark.dvmk')));nn.textContent=v?(cnt?(cnt>=5000?'5000+':cnt)+' hasil':'0/0'):'';if(v&&cnt)go(keep?ix:0);else if(v)say('Tidak ditemukan.');else say('')};
+ q.oninput=()=>{clearTimeout(tm);tm=setTimeout(run,220)};
+ q.onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();if(cnt)go(ix+(e.shiftKey?-1:1));else run()}else if(e.key=='Escape'&&q.value){e.stopPropagation();q.value='';run()}};
+ root.addEventListener('dvrefresh',()=>{if(q.value.trim())run(true)});
+ const tog=(b,f)=>{b.classList.toggle('on');f(b.classList.contains('on'))};
+ bar.onclick=async e=>{const b=e.target.closest('button');if(!b||!b.dataset.a)return;const a=b.dataset.a;
+  if(a=='pv')go(ix-1);else if(a=='nx')go(ix+1);
+  else if(a=='cs'){tog(b,v=>cs=v);run(true)}else if(a=='ww'){tog(b,v=>ww=v);run(true)}
+  else if(a=='rf')tog(b,v=>root.classList.toggle('dvrf',v));
+  else if(a=='zo'||a=='zi'){const d=a=='zi'?1:-1;if(o.zoom)o.zoom(d);else{dz=Math.min(3,Math.max(.6,+(dz*(d>0?1.15:.87)).toFixed(2)));root.style.setProperty('--dz',dz);say('Zoom '+Math.round(dz*100)+'%')}}
+  else if(a=='wr')tog(b,v=>root.classList.toggle('dvnw',v));
+  else if(a=='sa'){const s=getSelection(),r=document.createRange();r.selectNodeContents(hl());s.removeAllRanges();s.addRange(r);say('Semua teks dipilih. Tekan Ctrl+C untuk menyalin.')}
+  else if(a=='cp'){say('Menyiapkan teks…');try{const t=await o.text();await dvCopy(t);say('✅ '+t.length.toLocaleString('id-ID')+' karakter tersalin ke papan klip.')}catch(x){say('⚠️ '+x.message)}}
+  else if(a=='tx'){say('Menyiapkan berkas…');try{const s=o.save?await o.save():{t:await o.text(),e:'txt'};cvDL(new Blob(['\ufeff'+s.t],{type:'text/plain;charset=utf-8'}),String(o.name||'dokumen').replace(/\.[^.]+$/,'')+'.'+s.e);say('✅ Berkas diunduh.')}catch(x){say('⚠️ '+x.message)}}
+  else if(a=='pr'){if(o.print)o.print()}
+  else if(o.act)o.act(a,b)};
+ return{el:bar,run,say,q,stats:t=>{const w=(String(t).trim().match(/\S+/g)||[]).length;say(w.toLocaleString('id-ID')+' kata · '+String(t).length.toLocaleString('id-ID')+' karakter · ±'+Math.max(1,Math.round(w/200))+' menit baca')}}}
+/* OCR gambar / halaman PDF (Tesseract, bahasa Indonesia + Inggris) */
+async function dvOcr(h,src,label){h.innerHTML=`<div class="pnl"><small>🔤 OCR ${cvEsc(label)}… <span class="dvop">memuat mesin OCR</span></small></div>`;
+ try{await cvLoad('tess');const r=await Tesseract.recognize(src,'ind+eng',{logger:m=>{const s=h.querySelector('.dvop');if(s&&m.status)s.textContent=m.status+(m.progress!=null?' '+Math.round(m.progress*100)+'%':'')}}),t=(r.data.text||'').trim();
+  h.innerHTML=`<div class="pnl"><b>🔤 Hasil OCR ${cvEsc(label)}</b> <small>(${t.length.toLocaleString('id-ID')} karakter; periksa kembali hasilnya)</small><textarea readonly rows="8" style="width:100%;font:13px/1.5 ui-monospace,Consolas,monospace">${cvEsc(t)}</textarea><div class="row np"><button type="button" class="g" data-o="cp">📋 Salin hasil OCR</button><button type="button" class="g" data-o="x">Tutup</button></div></div>`;
+  h.onclick=async e=>{const bt=e.target.closest('button');if(!bt)return;if(bt.dataset.o=='cp'){await dvCopy(t);bt.textContent='✅ Tersalin'}else if(bt.dataset.o=='x')h.innerHTML=''}}
+ catch(e){h.innerHTML='<div class="cvst er">⚠️ OCR gagal: '+cvEsc((e&&e.message)||e)+' (butuh internet untuk memuat mesin OCR).</div>'}}
+/* Bungkus tampilan teks/dokumen biasa dengan toolbar */
+const DVTK=['txt','json','md','docx','rtf','odf','pptx','epub','fb2','eml','html'];
+function dvTools(el,k,b,name){const root=document.createElement('div');root.className='dvc';root.tabIndex=-1;while(el.firstChild)root.appendChild(el.firstChild);
+ const hd=[...root.querySelectorAll('h1,h2,h3')].slice(0,300),H=k=='html',txR=()=>H?root.querySelector('.dvht'):root;
+ const o={name,hl:H?()=>root.querySelector('.dvht'):null,
+  tb:(H?'<button type="button" class="g" data-a="hv" title="Ganti tampilan web / teks">🌐/📝</button>':'')+(hd.length>1?`<select class="dvtoc" aria-label="Daftar isi"><option value="">📑 Daftar isi</option>${hd.map((h,i)=>`<option value="${i}">${'· '.repeat(+h.tagName[1]-1)}${cvEsc(h.textContent.trim().slice(0,70))}</option>`).join('')}</select>`:''),
+  text:async()=>txR().innerText||txR().textContent,
+  before:async()=>{if(H){const w=root.querySelector('.dvhv'),t=root.querySelector('.dvht');if(!w.hidden){w.hidden=true;t.hidden=false}}},
+  act:a=>{if(a=='hv'){const w=root.querySelector('.dvhv'),t=root.querySelector('.dvht');t.hidden=!t.hidden;w.hidden=!w.hidden}},
+  print:()=>{const c=txR().cloneNode(true);c.querySelectorAll('mark.dvmk').forEach(m=>m.replaceWith(m.textContent));openPrint('<style>.dvpre{white-space:pre-wrap;font:11pt monospace}</style>'+c.innerHTML,name,{})}};
+ const bar=dvBar(root,o);el.appendChild(bar.el);el.appendChild(root);
+ bar.el.addEventListener('change',e=>{if(e.target.classList.contains('dvtoc')&&e.target.value!=='')hd[+e.target.value].scrollIntoView({behavior:'smooth',block:'start'})});
+ setTimeout(()=>bar.stats(txR().innerText||txR().textContent||''),0)}
+function dvKey(el){if(el._dvk)return;el._dvk=1;el.tabIndex=-1;el.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&String(e.key).toLowerCase()=='f'){const q=el.querySelector('.dvq');if(q){e.preventDefault();q.focus();q.select()}}})}
+Object.assign(DVR,{
+ async html(b,n,el){const cl=cvClean(await b.text()),tx=(new DOMParser().parseFromString(cl,'text/html').body.textContent||'').replace(/\n{3,}/g,'\n\n').trim();
+  el.innerHTML=`<div class="dvhv"><small>Tampilan aman: skrip dinonaktifkan. Gunakan tombol 🌐/📝 atau kolom cari untuk beralih ke teks yang bisa dicari.</small><iframe sandbox style="width:100%;height:70vh;border:1px solid var(--ln);background:#fff" srcdoc="${cvEsc(cl)}"></iframe></div><div class="dvht" hidden>${dvT(tx)}</div>`},
+ async sheet(b,n,el){const wb=XLSX.read(await b.arrayBuffer(),{type:'array',cellDates:true});let all=false,rows=[];
+  const root=document.createElement('div');root.className='dvc';root.tabIndex=-1;
+  root.innerHTML=`<div class="row"><label>Sheet<select class="dvsh">${wb.SheetNames.map(s=>`<option>${cvEsc(s)}</option>`).join('')}</select></label></div><div class="dvs tw"></div>`;
+  const sel=()=>root.querySelector('.dvsh').value,show=()=>{rows=XLSX.utils.sheet_to_json(wb.Sheets[sel()],{header:1,defval:'',raw:false});const lim=all?5000:500;
+   root.querySelector('.dvs').innerHTML=`<small>${rows.length.toLocaleString('id-ID')} baris${rows.length>lim?' · menampilkan '+lim+(all?'':' <button type="button" class="g" data-all="1">Tampilkan hingga 5.000 baris</button>'):''}</small><table class="dvtab">${rows.slice(0,lim).map((r,i)=>'<tr>'+[].concat(r).map(c=>`<${i?'td':'th'}>${cvEsc(c)}</${i?'td':'th'}>`).join('')+'</tr>').join('')}</table>`;root.dispatchEvent(new Event('dvrefresh'))};
+  const bar=dvBar(root,{name:n,rowfilter:true,nowrap:true,ext:'.csv',text:async()=>rows.map(r=>[].concat(r).join('\t')).join('\n'),save:async()=>({t:XLSX.utils.sheet_to_csv(wb.Sheets[sel()]),e:'csv'}),
+   print:()=>{const c=root.querySelector('.dvs').cloneNode(true);c.querySelectorAll('mark.dvmk').forEach(m=>m.replaceWith(m.textContent));openPrint(c.innerHTML,n,{or:'l'})}});
+  root.onchange=e=>{if(e.target.classList.contains('dvsh'))show()};root.onclick=e=>{if(e.target.dataset.all){all=true;show()}};
+  el.innerHTML='';el.appendChild(bar.el);el.appendChild(root);show();dvKey(el)},
+ async img(b,n,el,x){let u;if(x=='heic'||x=='heif'){u=(await imgC(b)).toDataURL('image/png')}else u=URL.createObjectURL(b.type?b:new Blob([b],{type:x=='svg'?'image/svg+xml':'image/'+(x=='jpg'?'jpeg':x)}));
+  el.innerHTML=`<div class="dvtb"><button type="button" class="g" data-a="zo" title="Perkecil">🔍−</button><span class="dvn">pas</span><button type="button" class="g" data-a="zi" title="Perbesar">🔍+</button><button type="button" class="g" data-a="fit">⤢ Pas layar</button><button type="button" class="g" data-a="rl">⟲</button><button type="button" class="g" data-a="rr">⟳</button><button type="button" data-a="ocr">🔤 Ambil teks (OCR)</button><button type="button" class="g" data-a="ci">🖼 Salin gambar</button><small class="dvst"></small></div><div class="dvocr"></div><div class="dvim" tabindex="-1"><img class="dvimg" src="${u}" alt="${cvEsc(n)}"></div>`;
+  const im=el.querySelector('.dvimg'),box=el.querySelector('.dvim'),pc=el.querySelector('.dvn'),st=el.querySelector('.dvst');let z=0;
+  const apply=()=>{im.style.cssText=z?'max-width:none;height:auto;width:'+Math.round(im.naturalWidth*z)+'px':'max-width:100%;height:auto';requestAnimationFrame(()=>{pc.textContent=z?Math.round(z*100)+'%':'pas'})},
+  zm=d=>{const base=z||(im.clientWidth/(im.naturalWidth||1))||1;z=Math.min(8,Math.max(.05,base*(d>0?1.25:.8)));apply()},
+  rot=d=>{const w=im.naturalWidth,h=im.naturalHeight;if(Math.max(w,h)>8000)return;const c=document.createElement('canvas');c.width=h;c.height=w;const g=c.getContext('2d');g.translate(d>0?h:0,d>0?0:w);g.rotate(d*Math.PI/2);g.drawImage(im,0,0);im.src=c.toDataURL('image/png')};
+  im.onload=apply;
+  el.querySelector('.dvtb').onclick=async e=>{const bt=e.target.closest('button');if(!bt)return;const a=bt.dataset.a;
+   if(a=='zi')zm(1);else if(a=='zo')zm(-1);else if(a=='fit'){z=0;apply()}else if(a=='rl')rot(-1);else if(a=='rr')rot(1);
+   else if(a=='ocr')dvOcr(el.querySelector('.dvocr'),im,'gambar');
+   else if(a=='ci'){const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);c.toBlob(async bl=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':bl})]);st.textContent='✅ Gambar tersalin.'}catch(x){st.textContent='⚠️ Browser tidak mengizinkan salin gambar.'}})}};
+  box.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();zm(e.deltaY<0?1:-1)}},{passive:false});
+  let dg=null;box.onpointerdown=e=>{if(e.target!==im)return;dg={x:e.clientX,y:e.clientY,l:box.scrollLeft,t:box.scrollTop};box.classList.add('dg');box.setPointerCapture(e.pointerId);e.preventDefault()};
+  box.onpointermove=e=>{if(dg){box.scrollLeft=dg.l-(e.clientX-dg.x);box.scrollTop=dg.t-(e.clientY-dg.y)}};box.onpointerup=box.onpointercancel=()=>{dg=null;box.classList.remove('dg')};dvKey(el)},
+ async pdf(b,n,el){await cvLoad('pdfjs');const u=new Uint8Array(await b.arrayBuffer());let doc;
+  try{doc=await pdfjsLib.getDocument({data:u.slice()}).promise}catch(e){if(e&&e.name=='PasswordException'){const pw=prompt('PDF ini terkunci. Masukkan kata sandi:');if(!pw)throw new Error('PDF terkunci.');doc=await pdfjsLib.getDocument({data:u.slice(),password:pw}).promise}else throw e}
+  const NP=doc.numPages,N=Math.min(NP,500),TC=[],PGS=[];let zm=1,cur=1,tok=0,sc=1,io=null,prepP=null;
+  const root=document.createElement('div');root.className='dvc dvpdf';root.tabIndex=-1;
+  const tcOf=async i=>TC[i]||(TC[i]=await(await doc.getPage(i)).getTextContent()),txt=tc=>tc.items.map(t=>t.str+(t.hasEOL?'\n':'')).join('');
+  const layer=i=>{const w=PGS[i-1];if(!w)return Promise.resolve();return w._tl||(w._tl=(async()=>{const my=tok,pg=await doc.getPage(i),vp=pg.getViewport({scale:sc}),tc=await tcOf(i);if(my!=tok)return;w.style.width=vp.width+'px';w.style.height=vp.height+'px';const tl=document.createElement('div');tl.className='dvtl';tl.style.cssText='width:'+vp.width+'px;height:'+vp.height+'px;--scale-factor:'+vp.scale;w.appendChild(tl);try{await pdfjsLib.renderTextLayer({textContentSource:tc,container:tl,viewport:vp,textDivs:[]}).promise}catch(e){}})())},
+  draw=i=>{const w=PGS[i-1];if(!w)return Promise.resolve();return w._cv||(w._cv=(async()=>{const my=tok,pg=await doc.getPage(i),vp=pg.getViewport({scale:sc}),dp=Math.min(2,window.devicePixelRatio||1),c=document.createElement('canvas');c.width=Math.floor(vp.width*dp);c.height=Math.floor(vp.height*dp);c.style.cssText='width:'+vp.width+'px;height:'+vp.height+'px';if(my!=tok)return;w.style.width=vp.width+'px';w.style.height=vp.height+'px';w.prepend(c);const ph=w.querySelector('.dvph');if(ph)ph.remove();await pg.render({canvasContext:c.getContext('2d'),viewport:vp,transform:dp!=1?[dp,0,0,dp,0,0]:null}).promise;await layer(i)})())},
+  build=async()=>{tok++;if(io)io.disconnect();root.innerHTML='';PGS.length=0;const p1=await doc.getPage(1),w0=p1.getViewport({scale:1}).width;sc=Math.max(280,(el.clientWidth||700)-24)/w0*zm;const vp=p1.getViewport({scale:sc});
+   for(let i=1;i<=N;i++){const w=document.createElement('div');w.className='dvpw';w.dataset.p=i;w.style.cssText='width:'+vp.width+'px;height:'+vp.height+'px';w.innerHTML='<span class="dvph">Hal '+i+'</span>';root.appendChild(w);PGS.push(w)}
+   io=new IntersectionObserver(es=>es.forEach(e=>{const p=+e.target.dataset.p;if(e.isIntersecting)draw(p);if(e.intersectionRatio>=.5){cur=p;pn.value=p}}),{threshold:[0,.5]});PGS.forEach(w=>io.observe(w));if(bar.q.value.trim())bar.run(true)},
+  getText=async()=>{const r=[];for(let i=1;i<=N;i++){bar.say('Mengekstrak teks… '+i+'/'+N);r.push(txt(await tcOf(i)))}bar.say('');return r.join('\n\n')};
+  const ocrBox=document.createElement('div');ocrBox.className='dvocr';
+  const bar=dvBar(root,{name:n,join:' ',noprint:true,nowrap:true,
+   tb:`<span>Hal <input class="dvpn" type="number" min="1" max="${N}" value="1" style="width:64px"> / ${NP}${NP>N?' (maks. '+N+')':''}</span><button type="button" class="g" data-a="fit" title="Pas lebar">⤢</button><button type="button" class="g" data-a="ocr" title="OCR halaman yang sedang dilihat (untuk PDF hasil pindai)">🔤 OCR</button>`,
+   zoom:d=>{zm=Math.min(4,Math.max(.4,zm*(d>0?1.25:.8)));bar.say('Zoom '+Math.round(zm*100)+'%');build()},
+   text:getText,
+   before:async()=>{if(!prepP)prepP=(async()=>{for(let i=1;i<=N;i++){bar.say('Menyiapkan pencarian… '+i+'/'+N);await layer(i)}bar.say('')})();try{await prepP}finally{prepP=null}},
+   act:async a=>{if(a=='fit'){zm=1;build()}else if(a=='ocr'){bar.say('Merender halaman '+cur+'…');await draw(cur);bar.say('');dvOcr(ocrBox,PGS[cur-1].querySelector('canvas'),'halaman '+cur)}}});
+  const pn=bar.el.querySelector('.dvpn');bar.el.addEventListener('change',e=>{if(e.target==pn){const p=Math.min(N,Math.max(1,+pn.value||1));pn.value=p;if(PGS[p-1])PGS[p-1].scrollIntoView({block:'start'})}});
+  el.innerHTML='';el.appendChild(bar.el);el.appendChild(ocrBox);el.appendChild(root);await build();dvKey(el);
+  setTimeout(async()=>{try{const t=await getText();bar.stats(t);if(!t.trim())bar.say('⚠️ Tidak ada teks yang dapat dipilih (kemungkinan PDF hasil pindai). Gunakan tombol 🔤 OCR.')}catch(e){}},400)}
+});
+
 async function dvRender(b,name,el){const x=DV_X(name),k=DV_K[x]||(/^image\//.test(b.type)?'img':/^audio\//.test(b.type)?'aud':/^video\//.test(b.type)?'vid':'txt');el.innerHTML='<small>Membuka…</small>';
- try{await DVR[k](b,name,el,x)}catch(e){el.innerHTML=`<div class="cvst er">⚠️ ${cvEsc((e&&e.message)||'Dokumen tidak dapat dibuka.')}</div>`}}
+ try{await DVR[k](b,name,el,x);if(DVTK.includes(k))dvTools(el,k,b,name);dvKey(el)}catch(e){el.innerHTML=`<div class="cvst er">⚠️ ${cvEsc((e&&e.message)||'Dokumen tidak dapat dibuka.')}</div>`}}
 function dvOpen(blob,name){const o=document.createElement('div');o.className='dvmod';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
- o.innerHTML=`<div class="dvbox"><div class="row" style="align-items:center"><b style="flex:1;word-break:break-all">👁 ${cvEsc(name)}</b><button type="button" class="g" data-x="dl">⬇ Unduh</button><button type="button" data-x="x">✕ Tutup</button></div><div class="dvbody"></div></div>`;document.body.appendChild(o);
- const k=e=>{if(e.key=='Escape')c()},c=()=>{o.remove();document.removeEventListener('keydown',k)};document.addEventListener('keydown',k);
- o.onclick=e=>{if(e.target==o||e.target.dataset.x=='x')c();else if(e.target.dataset.x=='dl')cvDL(blob,name)};dvRender(blob,name,o.querySelector('.dvbody'))}
+ o.innerHTML=`<div class="dvbox"><div class="row" style="align-items:center"><b style="flex:1;word-break:break-all">👁 ${cvEsc(name)}</b><button type="button" class="g" data-x="fs" title="Layar penuh">⛶</button><button type="button" class="g" data-x="dl">⬇ Unduh berkas</button><button type="button" data-x="x">✕ Tutup</button></div><div class="dvbody"></div></div>`;document.body.appendChild(o);
+ const k=e=>{if(e.key=='Escape')c();else if((e.ctrlKey||e.metaKey)&&String(e.key).toLowerCase()=='f'){const q=o.querySelector('.dvq');if(q){e.preventDefault();q.focus();q.select()}}},c=()=>{o.remove();document.removeEventListener('keydown',k)};document.addEventListener('keydown',k);
+ o.onclick=e=>{if(e.target==o||e.target.dataset.x=='x')c();else if(e.target.dataset.x=='dl')cvDL(blob,name);else if(e.target.dataset.x=='fs')o.querySelector('.dvbox').classList.toggle('full')};dvRender(blob,name,o.querySelector('.dvbody'))}
 CVX.viewer={id:'viewer',t:'Dokumen Viewer',i:'👁️',ui:el=>{
- el.innerHTML=`<div class="pnl"><b>👁️ Dokumen Viewer</b><div><small>Lihat isi dokumen tanpa mengunduh atau memasang aplikasi lain. Berkas dibuka di perangkat Anda dan tidak diunggah.<br>PDF, DOCX, ODT, RTF, TXT/MD/LOG, XLSX/XLS/ODS/CSV, PPTX/PPSX/ODP (teks), EPUB, FB2, HTML, XML, JSON, EML, gambar, audio, video, dan isi arsip (ZIP, TAR, GZ, TGZ, APK, JAR, dll.).</small></div><div id="dvf"></div><div id="dvb" class="row"></div></div><div class="pnl" id="dvp" style="min-height:120px"><small>Pilih berkas di atas untuk melihat isinya.</small></div>`;
+ el.innerHTML=`<div class="pnl"><b>👁️ Dokumen Viewer</b><div><small>Lihat isi dokumen tanpa mengunduh atau memasang aplikasi lain. Berkas dibuka di perangkat Anda dan tidak diunggah.<br><b>Fitur:</b> cari teks dengan sorotan (Ctrl+F, Enter/Shift+Enter, huruf besar-kecil, kata utuh), teks PDF bisa dipilih &amp; disalin, salin/unduh seluruh teks, zoom, daftar isi, hitung kata, cetak, OCR untuk gambar dan PDF pindai, filter baris Excel, layar penuh.<br>PDF, DOCX, ODT, RTF, TXT/MD/LOG, XLSX/XLS/ODS/CSV, PPTX/PPSX/ODP (teks), EPUB, FB2, HTML, XML, JSON, EML, gambar, audio, video, dan isi arsip (ZIP, TAR, GZ, TGZ, APK, JAR, dll.).</small></div><div id="dvf"></div><div id="dvb" class="row"></div></div><div class="pnl" id="dvp" style="min-height:120px"><small>Pilih berkas di atas untuk melihat isinya.</small></div>`;
  let prev=0;const S=cvFiles(el.querySelector('#dvf'),{multi:1,acc:'*/*',accLabel:'semua jenis dokumen',icon:'👁️',label:'Pilih dokumen (bisa lebih dari satu)',onChange:fs=>{const nb=el.querySelector('#dvb');
   nb.innerHTML=fs.length>1?fs.map((f,i)=>`<button type="button" class="g" data-i="${i}">👁 ${cvEsc(f.name)}</button>`).join(''):'';
   if(fs.length>prev)dvRender(fs[fs.length-1],fs[fs.length-1].name,el.querySelector('#dvp'));else if(!fs.length)el.querySelector('#dvp').innerHTML='<small>Pilih berkas di atas untuk melihat isinya.</small>';prev=fs.length}});
